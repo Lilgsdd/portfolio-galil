@@ -1,0 +1,1144 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Scrapbook Portfolio - Galil</title>
+    
+    <!-- Google Fonts: Font Tebal Kolase, Font Tulisan Tangan & Font Santai -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@600;700&family=Fredoka:wght@400;600;700&family=Patrick+Hand&family=Rubik+Mono+One&display=swap" rel="stylesheet">
+
+    <style>
+        /* --- CSS VARIABLES (Tema Scrapbook Paper Collage) --- */
+        :root {
+            --paper-bg: #F3F1EC;       /* Warna kertas off-white */
+            --purple-ink: #4A3B9C;     /* Ungu gelap */
+            --purple-light: #6C5CE7;
+            --yellow-note: #F7D046;    /* Kuning sticky note */
+            --black-ink: #1A1A1A;      /* Hitam pekat spidol */
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: 'Patrick Hand', cursive;
+            background-color: var(--paper-bg);
+            color: var(--black-ink);
+            overflow-x: hidden;
+            background-image: 
+                radial-gradient(rgba(0,0,0,0.06) 1px, transparent 0),
+                linear-gradient(to bottom, rgba(74, 59, 156, 0.04) 1px, transparent 1px);
+            background-size: 24px 24px, 100% 32px;
+        }
+
+        a { text-decoration: none; color: inherit; }
+        ul { list-style: none; }
+
+        /* --- NAVBAR ALA POTONGAN KERTAS & SELOTIP --- */
+        header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 14px 4%;
+            background: #FFFFFF;
+            border: 3px solid var(--black-ink);
+            box-shadow: 6px 6px 0px var(--black-ink);
+            position: sticky;
+            top: 18px;
+            margin: 0 25px;
+            z-index: 1000;
+            transform: rotate(-0.4deg);
+        }
+
+        .logo {
+            font-family: 'Rubik Mono One', sans-serif;
+            font-size: 1.3rem;
+            color: var(--purple-ink);
+            letter-spacing: -1px;
+        }
+
+        nav ul { display: flex; gap: 15px; }
+        
+        nav a {
+            font-family: 'Caveat', cursive;
+            font-size: 1.5rem;
+            font-weight: 700;
+            padding: 4px 14px;
+            border-radius: 6px;
+            transition: 0.2s;
+        }
+
+        nav a:hover {
+            background: var(--yellow-note);
+            transform: rotate(-3deg) scale(1.08);
+            box-shadow: 2px 2px 0 var(--black-ink);
+        }
+
+        /* --- HERO SECTION (Gaya Tipografi PORTFOLIO Bertumpuk + Doodles) --- */
+        .hero {
+            position: relative;
+            max-width: 1240px;
+            margin: 45px auto 20px;
+            padding: 75px 5% 60px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            text-align: center;
+        }
+
+        .doodle-ideas {
+            position: absolute;
+            top: -5px;
+            left: 2%;
+            transform: rotate(-14deg);
+            font-family: 'Caveat', cursive;
+            font-size: 1.35rem;
+            font-weight: 700;
+            line-height: 1.05;
+            border: 2.5px dashed var(--black-ink);
+            padding: 12px 20px;
+            border-radius: 50%;
+            background: #FFFFFF;
+            box-shadow: 3px 3px 0px var(--yellow-note);
+            z-index: 2;
+        }
+
+        .doodle-star-left {
+            position: absolute;
+            top: 135px;
+            left: 4%;
+            width: 48px;
+            height: 48px;
+            transform: rotate(-12deg);
+            pointer-events: none;
+        }
+
+        .doodle-plane {
+            position: absolute;
+            top: -5px;
+            right: 3%;
+            width: 115px;
+            transform: rotate(8deg);
+            pointer-events: none;
+            z-index: 2;
+        }
+
+        .doodle-bulb {
+            position: absolute;
+            top: 145px;
+            right: 4%;
+            width: 55px;
+            transform: rotate(15deg);
+            pointer-events: none;
+        }
+
+        .collage-title {
+            position: relative;
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            align-items: center;
+            gap: 5px;
+            margin: 15px 0 18px;
+            user-select: none;
+            z-index: 5;
+        }
+
+        .doodle-crown {
+            position: absolute;
+            top: -36px;
+            left: 55%;
+            width: 52px;
+            transform: rotate(12deg);
+            pointer-events: none;
+        }
+
+        .letter-box {
+            font-family: 'Rubik Mono One', sans-serif;
+            font-size: clamp(2.6rem, 6.5vw, 5.2rem);
+            color: var(--purple-ink);
+            background: #FFFFFF;
+            border: 3px solid var(--black-ink);
+            padding: 5px 12px;
+            box-shadow: 6px 6px 0px var(--black-ink);
+            display: inline-block;
+            transition: transform 0.25s;
+        }
+
+        .letter-box:hover {
+            transform: scale(1.1) rotate(0deg) !important;
+            z-index: 10;
+        }
+
+        .letter-box.yellow { background: var(--yellow-note); color: var(--black-ink); }
+        .letter-box.dark { background: var(--black-ink); color: #FFFFFF; box-shadow: 6px 6px 0px var(--purple-ink); }
+        .l-1 { transform: rotate(-6deg); }
+        .l-2 { transform: rotate(4deg) translateY(-8px); }
+        .l-3 { transform: rotate(-3deg); }
+        .l-4 { transform: rotate(6deg) translateY(5px); }
+        .l-5 { transform: rotate(-5deg) translateY(-6px); }
+        .l-6 { transform: rotate(3deg); }
+        .l-7 { transform: rotate(-7deg) translateY(4px); }
+        .l-8 { transform: rotate(5deg) translateY(-5px); }
+        .l-9 { transform: rotate(-4deg); }
+
+        .role-ribbon {
+            position: relative;
+            background: var(--black-ink);
+            color: #FFFFFF;
+            font-family: 'Fredoka', sans-serif;
+            font-weight: 700;
+            letter-spacing: 2px;
+            padding: 8px 24px;
+            font-size: 1.05rem;
+            transform: rotate(-2deg);
+            box-shadow: 4px 4px 0px var(--purple-ink);
+            margin-bottom: 45px;
+        }
+
+        .doodle-underline {
+            display: block;
+            width: 180px;
+            margin: -38px auto 35px;
+        }
+
+        .hero-scrapbook-grid {
+            display: grid;
+            grid-template-columns: 280px 1fr 240px;
+            gap: 35px;
+            align-items: center;
+            width: 100%;
+            margin-top: 10px;
+        }
+
+        /* Kartu ID Gantung (Lanyard Badge) */
+        .id-card-wrapper {
+            position: relative;
+            transform: rotate(-5deg);
+            transition: transform 0.3s;
+        }
+
+        .id-card-wrapper:hover {
+            transform: rotate(0deg) scale(1.03);
+        }
+
+        .lanyard-strap {
+            width: 34px;
+            height: 60px;
+            background: var(--purple-ink);
+            margin: 0 auto -12px;
+            border: 3px solid var(--black-ink);
+            border-radius: 6px 6px 0 0;
+        }
+
+        .id-card {
+            background: #FFFFFF;
+            border: 3px solid var(--black-ink);
+            border-radius: 16px;
+            padding: 16px;
+            box-shadow: 8px 8px 0px rgba(0,0,0,0.18);
+            text-align: left;
+        }
+
+        .id-card-slot {
+            width: 50px;
+            height: 8px;
+            background: var(--paper-bg);
+            border: 2px solid var(--black-ink);
+            border-radius: 10px;
+            margin: 0 auto 12px;
+        }
+
+        .id-photo {
+            width: 100%;
+            height: 210px;
+            object-fit: cover;
+            object-position: center top; /* Agar wajah bagian atas tidak terpotong */
+            border: 2px solid var(--black-ink);
+            border-radius: 8px;
+            background-color: var(--yellow-note);
+            margin-bottom: 12px;
+        }
+
+        .id-name {
+            font-family: 'Caveat', cursive;
+            font-size: 1.8rem;
+            font-weight: 700;
+            line-height: 1;
+        }
+
+        .id-role {
+            font-size: 1rem;
+            color: #555;
+        }
+
+        /* Kotak About Me di Tengah */
+        .about-scrap {
+            text-align: left;
+            background: rgba(255, 255, 255, 0.9);
+            padding: 30px;
+            border: 2.5px solid var(--black-ink);
+            box-shadow: 6px 6px 0px var(--purple-ink);
+            position: relative;
+        }
+
+        .doodle-arrow-about {
+            position: absolute;
+            top: 15px;
+            right: 22px;
+            width: 55px;
+            transform: rotate(15deg);
+            pointer-events: none;
+        }
+
+        .tape-top {
+            position: absolute;
+            top: -14px;
+            left: 50%;
+            transform: translateX(-50%) rotate(-2deg);
+            width: 110px;
+            height: 28px;
+            background: rgba(247, 208, 70, 0.8);
+            border-left: 2px dashed rgba(0,0,0,0.25);
+            border-right: 2px dashed rgba(0,0,0,0.25);
+        }
+
+        .hand-heading {
+            font-family: 'Caveat', cursive;
+            font-size: 2.6rem;
+            font-weight: 700;
+            color: var(--purple-ink);
+            margin-bottom: 10px;
+            display: inline-block;
+        }
+
+        .about-scrap p {
+            font-size: 1.25rem;
+            line-height: 1.55;
+            margin-bottom: 18px;
+        }
+
+        .quote-highlight {
+            background: #DCD6F7;
+            padding: 10px 15px;
+            border-left: 5px solid var(--purple-ink);
+            font-size: 1.15rem;
+            font-weight: bold;
+        }
+
+        /* Sticky Note Kuning dengan Pin */
+        .sticky-note {
+            background: var(--yellow-note);
+            padding: 25px 20px;
+            border: 2.5px solid var(--black-ink);
+            box-shadow: 6px 8px 0px rgba(0,0,0,0.2);
+            transform: rotate(4deg);
+            position: relative;
+            text-align: left;
+            transition: transform 0.3s;
+        }
+
+        .sticky-note:hover {
+            transform: rotate(0deg) scale(1.05);
+        }
+
+        .push-pin {
+            width: 18px;
+            height: 18px;
+            background: #E74C3C;
+            border: 2px solid var(--black-ink);
+            border-radius: 50%;
+            position: absolute;
+            top: -9px;
+            left: 50%;
+            transform: translateX(-50%);
+            box-shadow: 2px 2px 0 var(--black-ink);
+        }
+
+        .sticky-note h4 {
+            font-family: 'Caveat', cursive;
+            font-size: 1.7rem;
+            margin-bottom: 8px;
+        }
+
+        .sticky-note p {
+            font-size: 1.1rem;
+            line-height: 1.4;
+        }
+
+        /* --- BAGIAN SKILLS & EXPERIENCE --- */
+        .scrap-info-section {
+            position: relative;
+            max-width: 1150px;
+            margin: 20px auto 60px;
+            padding: 0 5%;
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 35px;
+        }
+
+        .scrap-column {
+            background: #FFFFFF;
+            border: 2.5px solid var(--black-ink);
+            padding: 25px;
+            box-shadow: 5px 5px 0 var(--black-ink);
+            position: relative;
+        }
+
+        .skill-badges {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 12px;
+            margin-top: 15px;
+        }
+
+        .skill-square {
+            background: var(--black-ink);
+            color: var(--yellow-note);
+            font-family: 'Fredoka', sans-serif;
+            font-weight: 700;
+            padding: 10px 14px;
+            border-radius: 8px;
+            font-size: 1rem;
+            border: 2px solid var(--black-ink);
+            box-shadow: 3px 3px 0 var(--purple-ink);
+        }
+
+        .exp-item {
+            border-bottom: 2px dotted #999;
+            padding: 10px 0;
+        }
+        .exp-item:last-child { border-bottom: none; }
+        .exp-year { color: var(--purple-ink); font-weight: bold; font-size: 1.1rem; }
+
+        /* --- EFEK KERTAS ROBEK --- */
+        .torn-paper-top {
+            width: 100%;
+            height: 36px;
+            background-color: var(--purple-ink);
+            clip-path: polygon(
+                0% 45%, 4% 15%, 9% 55%, 14% 20%, 19% 60%, 24% 10%, 29% 50%, 34% 25%, 
+                39% 65%, 44% 15%, 49% 55%, 54% 20%, 59% 60%, 64% 10%, 69% 50%, 74% 25%, 
+                79% 65%, 84% 15%, 89% 55%, 94% 20%, 100% 50%, 100% 100%, 0% 100%
+            );
+            margin-bottom: -1px;
+        }
+
+        /* --- FERRIS WHEEL PROJECTS SECTION --- */
+        .wheel-section {
+            position: relative;
+            width: 100%;
+            height: 700px;
+            background-color: var(--purple-ink);
+            background-image: radial-gradient(rgba(255,255,255,0.08) 1px, transparent 0);
+            background-size: 20px 20px;
+            display: flex;
+            align-items: center;
+            justify-content: flex-end;
+            padding-right: 8%;
+            overflow: hidden;
+        }
+
+        .section-heading-wheel {
+            position: absolute;
+            top: 25px;
+            left: 50%;
+            transform: translateX(-50%) rotate(-1deg);
+            font-family: 'Caveat', cursive;
+            font-size: 3rem;
+            color: #FFFFFF;
+            z-index: 25;
+            text-shadow: 3px 3px 0 var(--black-ink);
+            white-space: nowrap;
+        }
+
+        .wheel-scroll-zone {
+            position: absolute;
+            left: 0;
+            top: 0;
+            width: 480px;
+            height: 100%;
+            z-index: 15;
+            cursor: ns-resize;
+        }
+
+        .wheel-track {
+            position: absolute;
+            left: -160px;
+            top: 50%;
+            transform: translateY(-50%);
+            width: 640px;
+            height: 640px;
+            border: 3px dashed rgba(255, 255, 255, 0.45);
+            border-radius: 50%;
+            pointer-events: none;
+        }
+
+        .wheel-curved-text {
+            position: absolute;
+            left: -195px;
+            top: 50%;
+            width: 710px;
+            height: 710px;
+            margin-top: -355px;
+            pointer-events: none;
+            animation: spinSlowly 35s linear infinite;
+            z-index: 5;
+        }
+
+        .wheel-curved-text text {
+            font-family: 'Fredoka', sans-serif;
+            font-size: 16.5px;
+            font-weight: 700;
+            letter-spacing: 5.5px;
+            fill: var(--yellow-note);
+            text-transform: uppercase;
+        }
+
+        @keyframes spinSlowly {
+            from { transform: rotate(0deg); }
+            to { transform: rotate(360deg); }
+        }
+
+        .wheel-pivot {
+            position: absolute;
+            left: -160px; 
+            top: 50%;
+            width: 0;
+            height: 0;
+            z-index: 16;
+        }
+
+        .wheel-card {
+            position: absolute;
+            width: 260px;
+            height: 145px;
+            margin-left: -130px;
+            margin-top: -72px;
+            background: #FFFFFF;
+            border-radius: 8px;
+            padding: 10px;
+            border: 3px solid var(--black-ink);
+            box-shadow: 6px 6px 0px var(--black-ink);
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            gap: 14px;
+            user-select: none;
+            overflow: hidden;
+        }
+
+        .wheel-card::after {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -150%;
+            width: 80%;
+            height: 100%;
+            background: linear-gradient(120deg, transparent, rgba(255, 255, 255, 0.8), transparent);
+            transform: skewX(-25deg);
+            pointer-events: none;
+        }
+
+        .wheel-card.active::after {
+            animation: cardShine 2.5s infinite ease-in-out;
+        }
+
+        @keyframes cardShine {
+            0% { left: -150%; }
+            45%, 100% { left: 180%; }
+        }
+
+        .wheel-card img {
+            width: 88px;
+            height: 112px;
+            object-fit: cover;
+            border: 2px solid var(--black-ink);
+            border-radius: 4px;
+            flex-shrink: 0;
+        }
+
+        .wheel-card-info h4 {
+            font-family: 'Fredoka', sans-serif;
+            font-size: 1rem;
+            color: var(--black-ink);
+            margin-bottom: 6px;
+        }
+
+        .wheel-card-info span {
+            display: inline-block;
+            font-size: 0.85rem;
+            background: var(--yellow-note);
+            border: 1.5px solid var(--black-ink);
+            padding: 2px 8px;
+            font-weight: bold;
+        }
+
+        .wheel-card.active {
+            background: var(--yellow-note);
+            box-shadow: 8px 8px 0px var(--black-ink);
+            z-index: 20;
+        }
+
+        .project-preview-panel {
+            position: relative;
+            width: 470px;
+            max-width: 52%;
+            background: #FFFFFF;
+            padding: 30px;
+            border: 3px solid var(--black-ink);
+            box-shadow: 10px 10px 0px var(--black-ink);
+            z-index: 20;
+            margin-top: 30px;
+        }
+
+        .preview-img {
+            width: 100%;
+            height: 210px;
+            object-fit: cover;
+            border: 3px solid var(--black-ink);
+            margin-bottom: 16px;
+            background-color: #eee;
+        }
+
+        .preview-tag {
+            display: inline-block;
+            background: var(--yellow-note);
+            border: 2px solid var(--black-ink);
+            padding: 3px 12px;
+            font-size: 0.95rem;
+            font-weight: bold;
+            margin-bottom: 8px;
+            transform: rotate(-1.5deg);
+        }
+
+        .preview-title {
+            font-family: 'Fredoka', sans-serif;
+            font-size: 1.7rem;
+            margin-bottom: 8px;
+        }
+
+        .preview-desc {
+            font-size: 1.15rem;
+            color: #333;
+            line-height: 1.5;
+            margin-bottom: 22px;
+        }
+
+        .preview-actions {
+            display: flex;
+            gap: 15px;
+            align-items: center;
+        }
+
+        .btn-demo {
+            background: var(--purple-ink);
+            color: #FFFFFF;
+            font-family: 'Fredoka', sans-serif;
+            padding: 12px 24px;
+            border: 3px solid var(--black-ink);
+            box-shadow: 4px 4px 0 var(--black-ink);
+            font-weight: 600;
+            transition: 0.2s;
+        }
+
+        .btn-demo:hover {
+            background: var(--yellow-note);
+            color: var(--black-ink);
+            transform: translate(-2px, -2px);
+            box-shadow: 6px 6px 0 var(--black-ink);
+        }
+
+        .wheel-nav-btns {
+            margin-left: auto;
+            display: flex;
+            gap: 10px;
+        }
+
+        .wheel-btn {
+            width: 44px;
+            height: 44px;
+            border: 2.5px solid var(--black-ink);
+            background: #FFFFFF;
+            box-shadow: 3px 3px 0 var(--black-ink);
+            font-size: 1.2rem;
+            font-weight: bold;
+            cursor: pointer;
+            transition: 0.15s;
+        }
+
+        .wheel-btn:hover {
+            background: var(--yellow-note);
+            transform: translate(-1px, -1px);
+        }
+
+        .scroll-hint {
+            position: absolute;
+            bottom: 18px;
+            left: 35px;
+            font-size: 1.05rem;
+            color: #FFFFFF;
+            background: rgba(0,0,0,0.4);
+            padding: 5px 12px;
+            border-radius: 6px;
+            pointer-events: none;
+        }
+
+        /* --- FOOTER --- */
+        .torn-paper-bottom {
+            width: 100%;
+            height: 36px;
+            background-color: var(--purple-ink);
+            clip-path: polygon(
+                0% 0%, 100% 0%, 100% 55%, 95% 20%, 90% 65%, 85% 25%, 80% 70%, 75% 15%, 
+                70% 60%, 65% 25%, 60% 75%, 55% 20%, 50% 65%, 45% 15%, 40% 60%, 35% 25%, 
+                30% 70%, 25% 20%, 20% 65%, 15% 15%, 10% 60%, 5% 25%, 0% 60%
+            );
+            margin-top: -1px;
+        }
+
+        footer {
+            position: relative;
+            max-width: 1100px;
+            margin: 30px auto 50px;
+            padding: 30px 5%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 20px;
+        }
+
+        .footer-note-left {
+            font-family: 'Caveat', cursive;
+            font-size: 1.8rem;
+            font-weight: 700;
+            transform: rotate(-3deg);
+        }
+
+        .footer-note-left span {
+            border: 2.5px solid var(--purple-ink);
+            border-radius: 50%;
+            padding: 2px 12px;
+            display: inline-block;
+        }
+
+        .social-links {
+            display: flex;
+            align-items: center;
+            gap: 18px;
+        }
+
+        .social-icon-btn {
+            width: 52px;
+            height: 52px;
+            background: #FFFFFF;
+            border: 3px solid var(--black-ink);
+            box-shadow: 4px 4px 0 var(--black-ink);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--black-ink);
+            transition: 0.2s;
+        }
+
+        .social-icon-btn svg {
+            width: 24px;
+            height: 24px;
+            fill: currentColor;
+        }
+
+        .social-icon-btn:hover {
+            transform: translate(-3px, -3px) rotate(-4deg);
+            box-shadow: 7px 7px 0 var(--black-ink);
+            color: #FFFFFF;
+        }
+
+        .social-icon-btn.instagram:hover { background: #E1306C; }
+        .social-icon-btn.linkedin:hover { background: #0077B5; }
+        .social-icon-btn.email:hover { background: #EA4335; }
+
+        .footer-note-right {
+            font-family: 'Caveat', cursive;
+            font-size: 1.8rem;
+            font-weight: 700;
+            transform: rotate(3deg);
+        }
+
+        @media (max-width: 900px) {
+            .hero { padding-top: 40px; }
+            .hero-scrapbook-grid { grid-template-columns: 1fr; }
+            .doodle-ideas, .doodle-plane, .doodle-star-left, .doodle-bulb, .doodle-crown { display: none; }
+            .wheel-section {
+                flex-direction: column;
+                height: auto;
+                padding: 390px 5% 50px;
+            }
+            .wheel-scroll-zone { width: 100%; height: 320px; }
+            .wheel-pivot, .wheel-track { left: 50%; top: -200px; }
+            .wheel-curved-text { left: 50%; margin-left: -355px; top: -200px; }
+            .project-preview-panel { width: 100%; max-width: 100%; }
+            .scroll-hint { display: none; }
+            footer { flex-direction: column; text-align: center; }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- NAVIGASI -->
+    <header>
+        <div class="logo">GALIL.ZINE</div>
+        <nav>
+            <ul>
+                <li><a href="#home">Home</a></li>
+                <li><a href="#about">About Me</a></li>
+                <li><a href="#work">Selected Work</a></li>
+                <li><a href="#contact">Contact</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <!-- HERO SECTION -->
+    <section class="hero" id="home">
+        <div class="doodle-ideas">
+            ideas ✦<br><u>create</u><br>inspire
+        </div>
+
+        <svg class="doodle-star-left" viewBox="0 0 60 60" fill="none" stroke="#1A1A1A" stroke-width="2.5">
+            <path d="M30 2 L35 23 L56 18 L39 30 L56 42 L35 37 L30 58 L25 37 L4 42 L21 30 L4 18 L25 23 Z" fill="#F7D046"/>
+        </svg>
+
+        <svg class="doodle-plane" viewBox="0 0 130 100" fill="none" stroke="#1A1A1A" stroke-width="2.8">
+            <path d="M35 45 L118 12 L90 78 L68 53 L118 12" fill="#FFFFFF" stroke-linejoin="round"/>
+            <path d="M68 53 L68 74 L82 62" fill="#DCD6F7" stroke-linejoin="round"/>
+            <path d="M5 85 C 25 90, 45 75, 58 60" stroke-dasharray="5,5" stroke-linecap="round"/>
+        </svg>
+
+        <svg class="doodle-bulb" viewBox="0 0 64 64" fill="none" stroke="#1A1A1A" stroke-width="2.5">
+            <path d="M22 42 C16 36, 14 26, 20 18 C26 10, 38 10, 44 18 C50 26, 48 36, 42 42 L40 48 L24 48 Z" fill="#F7D046"/>
+            <line x1="25" y1="53" x2="39" y2="53" stroke-linecap="round"/>
+            <line x1="27" y1="58" x2="37" y2="58" stroke-linecap="round"/>
+            <line x1="32" y1="2" x2="32" y2="8"/>
+            <line x1="10" y1="12" x2="15" y2="16"/>
+            <line x1="54" y1="12" x2="49" y2="16"/>
+        </svg>
+
+        <div class="collage-title">
+            <svg class="doodle-crown" viewBox="0 0 64 45" fill="none" stroke="#1A1A1A" stroke-width="2.8">
+                <path d="M6 38 L10 12 L24 26 L32 8 L40 26 L54 12 L58 38 Z" fill="#F7D046" stroke-linejoin="round"/>
+            </svg>
+
+            <span class="letter-box l-1">P</span>
+            <span class="letter-box yellow l-2">O</span>
+            <span class="letter-box l-3">R</span>
+            <span class="letter-box dark l-4">T</span>
+            <span class="letter-box l-5">F</span>
+            <span class="letter-box yellow l-6">O</span>
+            <span class="letter-box l-7">L</span>
+            <span class="letter-box l-8">I</span>
+            <span class="letter-box l-9">O</span>
+        </div>
+
+        <div class="role-ribbon">AI STUDENT & CREATIVE WEB DEVELOPER</div>
+
+        <svg class="doodle-underline" viewBox="0 0 200 20" fill="none" stroke="#4A3B9C" stroke-width="3">
+            <path d="M5 10 Q 25 2, 45 10 T 85 10 T 125 10 T 165 10 T 195 10" stroke-linecap="round"/>
+        </svg>
+
+        <div class="hero-scrapbook-grid" id="about">
+            <!-- Kartu ID Gantung -->
+            <div class="id-card-wrapper">
+                <div class="lanyard-strap"></div>
+                <div class="id-card">
+                    <div class="id-card-slot"></div>
+                    <!-- Sudah diperbaiki menggunakan path relatif (satu folder dengan index.html) -->
+                    <img src="foto-galil.jpeg" alt="Foto Galil" class="id-photo">
+                    <div class="id-name">Galil Fakhri</div>
+                    <div class="id-role">AI Major • UMN '26</div>
+                </div>
+            </div>
+
+            <!-- Kertas About Me dengan Selotip & Panah Coretan -->
+            <div class="about-scrap">
+                <div class="tape-top"></div>
+
+                <svg class="doodle-arrow-about" viewBox="0 0 70 50" fill="none" stroke="#4A3B9C" stroke-width="2.8">
+                    <path d="M60 10 C 40 5, 20 15, 12 38" stroke-linecap="round"/>
+                    <path d="M6 28 L 12 40 L 23 33" stroke-linecap="round" stroke-linejoin="round"/>
+                </svg>
+
+                <h2 class="hand-heading">About me ✎</h2>
+                <p>
+                    Hai! Aku <b>Galil</b> (18 tahun), mahasiswa aktif <b>Artificial Intelligence</b> di Universitas Multimedia Nusantara Angkatan 26, tinggal di Tangerang. Aku suka menggabungkan logika pemrograman dengan desain visual yang kreatif dan interaktif!
+                </p>
+                <div class="quote-highlight">
+                    "Code is not just how it works under the hood, it's how people feel when using it."
+                </div>
+            </div>
+
+            <!-- Sticky Note Kuning dengan Pin -->
+            <div class="sticky-note">
+                <div class="push-pin"></div>
+                <h4>Creative Ideas, Real Impact!</h4>
+                <p>
+                    ✦ Lahir tahun 2008<br>
+                    ✦ Web & UI Enthusiast<br>
+                    ✦ Coffee & Coding<br>
+                    ✦ Open for collab!
+                </p>
+            </div>
+        </div>
+    </section>
+
+    <!-- BAGIAN SKILLS & EXPERIENCE -->
+    <section class="scrap-info-section">
+        <div class="scrap-column" style="transform: rotate(-0.8deg);">
+            <h3 class="hand-heading" style="font-size: 2.2rem;">Tech & Tools 🛠️</h3>
+            <p style="font-size: 1.1rem;">Senjata utama yang sering aku pakai ngoding & desain:</p>
+            <div class="skill-badges">
+                <span class="skill-square">HTML5</span>
+                <span class="skill-square">CSS3</span>
+                <span class="skill-square">JavaScript</span>
+                <span class="skill-square">Python</span>
+                <span class="skill-square">Git & GitHub</span>
+                <span class="skill-square">UI/UX</span>
+            </div>
+        </div>
+
+        <div class="scrap-column" style="transform: rotate(0.8deg);">
+            <h3 class="hand-heading" style="font-size: 2.2rem;">Journey & Focus 📌</h3>
+            <div class="exp-item">
+                <div class="exp-year">2026 - Sekarang</div>
+                <div><b>Mahasiswa Artificial Intelligence</b> — Universitas Multimedia Nusantara</div>
+            </div>
+            <div class="exp-item">
+                <div class="exp-year">Focus Area</div>
+                <div><b>Frontend Web & AI Projects</b> — Membangun aplikasi web interaktif & cerdas</div>
+            </div>
+        </div>
+    </section>
+
+    <div class="torn-paper-top" id="work"></div>
+
+    <!-- SELECTED WORK (FERRIS WHEEL) -->
+    <section class="wheel-section" id="wheelSection">
+        <h2 class="section-heading-wheel">Selected Work 👑</h2>
+
+        <div class="wheel-scroll-zone" id="wheelScrollZone"></div>
+
+        <svg class="wheel-curved-text" viewBox="0 0 710 710">
+            <defs>
+                <path id="circleTextPath" d="M 355, 355 m -335, 0 a 335,335 0 1,1 670,0 a 335,335 0 1,1 -670,0" />
+            </defs>
+            <text>
+                <textPath href="#circleTextPath" startOffset="0%">
+                    ✦ LET'S VIEW MY PROJECT ✦ LET'S VIEW MY PROJECT ✦ LET'S VIEW MY PROJECT ✦ LET'S VIEW MY PROJECT
+                </textPath>
+            </text>
+        </svg>
+
+        <div class="wheel-track"></div>
+        <div class="wheel-pivot" id="wheelPivot"></div>
+
+        <span class="scroll-hint">↕️ Scroll di area kincir untuk memutar (scroll di kanan untuk turun)</span>
+
+        <div class="project-preview-panel">
+            <div class="tape-top"></div>
+            <img src="" alt="Preview Proyek" class="preview-img" id="previewImg">
+            <span class="preview-tag" id="previewTag">HTML • CSS • JS</span>
+            <h3 class="preview-title" id="previewTitle">Judul Proyek</h3>
+            <p class="preview-desc" id="previewDesc">Deskripsi proyek akan muncul di sini.</p>
+            
+            <div class="preview-actions">
+                <a href="#" target="_blank" class="btn-demo" id="previewLink">Coba Aplikasi ↗</a>
+                <div class="wheel-nav-btns">
+                    <button class="wheel-btn" id="prevWheel" title="Sebelumnya">↑</button>
+                    <button class="wheel-btn" id="nextWheel" title="Berikutnya">↓</button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <div class="torn-paper-bottom"></div>
+
+    <!-- FOOTER -->
+    <footer id="contact">
+        <div class="footer-note-left">
+            Let's create something <span>amazing</span> together! ☺
+        </div>
+        
+        <div class="social-links">
+            <a href="#" target="_blank" class="social-icon-btn instagram" title="Instagram" aria-label="Instagram">
+                <svg viewBox="0 0 24 24">
+                    <path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zm0 5.838c-3.403 0-6.162 2.759-6.162 6.162s2.759 6.163 6.162 6.163 6.162-2.759 6.162-6.163c0-3.403-2.759-6.162-6.162-6.162zm0 10.162c-2.209 0-4-1.79-4-4 0-2.209 1.791-4 4-4s4 1.791 4 4c0 2.21-1.791 4-4 4zm6.406-11.845c-.796 0-1.441.645-1.441 1.44s.645 1.44 1.441 1.44c.795 0 1.439-.645 1.439-1.44s-.644-1.44-1.439-1.44z"/>
+                </svg>
+            </a>
+
+            <a href="https://www.linkedin.com/in/galil-fakhri-59856a414" target="_blank" class="social-icon-btn linkedin" title="LinkedIn" aria-label="LinkedIn">
+                <svg viewBox="0 0 24 24">
+                    <path d="M19 3a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h14m-.5 15.5v-5.3a3.26 3.26 0 0 0-3.26-3.26c-.85 0-1.84.52-2.28 1.3v-1.11h-2.79v8.37h2.79v-4.93c0-.77.62-1.4 1.39-1.4a1.4 1.4 0 0 1 1.4 1.4v4.93h2.75M6.88 8.56a1.68 1.68 0 0 0 1.68-1.68c0-.93-.75-1.69-1.68-1.69a1.69 1.69 0 0 0-1.69 1.69c0 .93.76 1.68 1.69 1.68m1.39 9.94v-8.37H5.5v8.37h2.77z"/>
+                </svg>
+            </a>
+
+            <a href="mailto:galilfakhrizikri@gmail.com" class="social-icon-btn email" title="Kirim Email" aria-label="Email">
+                <svg viewBox="0 0 24 24">
+                    <path d="M20 4H4c-1.1 0-1.99.9-1.99 2L2 18c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V6c0-1.1-.9-2-2-2zm0 4l-8 5-8-5V6l8 5 8-5v2z"/>
+                </svg>
+            </a>
+        </div>
+
+        <div class="footer-note-right">
+            Thanks for visiting! ♡ © 2026
+        </div>
+    </footer>
+
+    <!-- JAVASCRIPT UNTUK KINCIR PORTOFOLIO -->
+    <script>
+        const projectsData = [
+            {
+                title: "Interactive Puzzle Camera",
+                tag: "MediaPipe AI • Computer Vision",
+                desc: "Game puzzle kamera interaktif berbasis hand-tracking! Cubit potongan wajahmu di udara untuk menyusunnya kembali.",
+                img: "https://images.unsplash.com/photo-1677442136019-21780ecad995?q=80&w=800&auto=format&fit=crop",
+                link: "puzzle-cam.html"
+            },
+            {
+                title: "Aplikasi Keuangan",
+                tag: "HTML • CSS • JS",
+                desc: "Aplikasi pencatat pemasukan dan pengeluaran harian dengan tampilan ringan dan mudah dipakai.",
+                img: "https://images.unsplash.com/photo-1554224155-6726b3ff858f?q=80&w=800&auto=format&fit=crop",
+                link: "https://github.com/"
+            },
+            {
+                title: "Landing Page Kreatif",
+                tag: "Responsive • UI/UX",
+                desc: "Halaman promosi produk interaktif dengan animasi halus dan tata letak modern untuk UMKM.",
+                img: "https://images.unsplash.com/photo-1498050108023-c5249f437a8f?q=80&w=800&auto=format&fit=crop",
+                link: "https://github.com/"
+            },
+            {
+                title: "Web Galeri Fotografi",
+                tag: "CSS Grid • Gallery",
+                desc: "Kumpulan dokumentasi foto perjalanan dengan efek transisi galeri yang estetis.",
+                img: "https://images.unsplash.com/photo-1516035069371-29a1b244cc32?q=80&w=800&auto=format&fit=crop",
+                link: "https://github.com/"
+            },
+            {
+                title: "To-Do List Gamifikasi",
+                tag: "HTML • CSS • LocalStorage",
+                desc: "Aplikasi daftar tugas harian dengan sistem poin dan level agar belajar makin semangat.",
+                img: "https://images.unsplash.com/photo-1484480974693-6ca0a78fb36b?q=80&w=800&auto=format&fit=crop",
+                link: "https://github.com/"
+            },
+            {
+                title: "Kalkulator BMI & Kalori",
+                tag: "Web App • Health",
+                desc: "Alat hitung indeks massa tubuh dan kebutuhan kalori harian secara instan di browser.",
+                img: "https://images.unsplash.com/photo-1490645935967-10de6ba17061?q=80&w=800&auto=format&fit=crop",
+                link: "https://github.com/"
+            }
+        ];
+
+        const wheelPivot = document.getElementById('wheelPivot');
+        const wheelScrollZone = document.getElementById('wheelScrollZone');
+        const radius = 320;
+        const total = projectsData.length;
+        const stepAngle = (2 * Math.PI) / total;
+
+        let currentRotation = 0;
+        let targetRotation = 0;
+
+        const cardElements = projectsData.map((proj, index) => {
+            const card = document.createElement('div');
+            card.className = 'wheel-card';
+            card.innerHTML = `
+                <img src="${proj.img}" alt="${proj.title}">
+                <div class="wheel-card-info">
+                    <h4>${proj.title}</h4>
+                    <span>${proj.tag}</span>
+                </div>
+            `;
+            
+            card.addEventListener('click', () => {
+                const cardBaseAngle = index * stepAngle;
+                let diff = -cardBaseAngle - targetRotation;
+                diff = Math.atan2(Math.sin(diff), Math.cos(diff));
+                targetRotation += diff;
+            });
+
+            wheelPivot.appendChild(card);
+            return card;
+        });
+
+        let lastActiveIndex = -1;
+        function updatePreviewPanel(activeIndex) {
+            if (activeIndex === lastActiveIndex) return;
+            lastActiveIndex = activeIndex;
+
+            const data = projectsData[activeIndex];
+            document.getElementById('previewImg').src = data.img;
+            document.getElementById('previewTag').textContent = data.tag;
+            document.getElementById('previewTitle').textContent = data.title;
+            document.getElementById('previewDesc').textContent = data.desc;
+            document.getElementById('previewLink').href = data.link;
+        }
+
+        function animateWheel() {
+            currentRotation += (targetRotation - currentRotation) * 0.12;
+
+            let closestIndex = 0;
+            let smallestDiff = Infinity;
+
+            cardElements.forEach((card, index) => {
+                const angle = index * stepAngle + currentRotation;
+                const x = radius * Math.cos(angle);
+                const y = radius * Math.sin(angle);
+
+                const normalizedAngle = Math.atan2(Math.sin(angle), Math.cos(angle));
+                const distanceFromCenter = Math.abs(normalizedAngle);
+
+                if (distanceFromCenter < smallestDiff) {
+                    smallestDiff = distanceFromCenter;
+                    closestIndex = index;
+                }
+
+                const scale = Math.max(0.78, 1.1 - distanceFromCenter * 0.22);
+                const opacity = x < -40 ? 0 : Math.max(0.45, 1 - distanceFromCenter * 0.35);
+
+                card.style.transform = `translate(${x}px, ${y}px) scale(${scale})`;
+                card.style.opacity = opacity;
+            });
+
+            cardElements.forEach((c, idx) => {
+                c.classList.toggle('active', idx === closestIndex);
+            });
+            updatePreviewPanel(closestIndex);
+
+            requestAnimationFrame(animateWheel);
+        }
+
+        animateWheel();
+
+        function handleWheelRotate(e) {
+            e.preventDefault();
+            targetRotation += e.deltaY * 0.0025;
+        }
+
+        wheelScrollZone.addEventListener('wheel', handleWheelRotate, { passive: false });
+        wheelPivot.addEventListener('wheel', handleWheelRotate, { passive: false });
+
+        document.getElementById('prevWheel').addEventListener('click', () => {
+            targetRotation -= stepAngle;
+        });
+        document.getElementById('nextWheel').addEventListener('click', () => {
+            targetRotation += stepAngle;
+        });
+    </script>
+</body>
+</html>
