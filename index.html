@@ -17,6 +17,8 @@
             --purple-ink: #4A3B9C;     /* Ungu gelap */
             --purple-light: #6C5CE7;
             --yellow-note: #F7D046;    /* Kuning sticky note */
+            --kraft-paper: #DFC498;    /* Cokelat amplop kraft */
+            --kraft-dark: #C8A977;
             --black-ink: #1A1A1A;      /* Hitam pekat spidol */
         }
 
@@ -63,13 +65,13 @@
             letter-spacing: -1px;
         }
 
-        nav ul { display: flex; gap: 15px; }
+        nav ul { display: flex; gap: 12px; flex-wrap: wrap; }
         
         nav a {
             font-family: 'Caveat', cursive;
-            font-size: 1.5rem;
+            font-size: 1.45rem;
             font-weight: 700;
-            padding: 4px 14px;
+            padding: 4px 12px;
             border-radius: 6px;
             transition: 0.2s;
         }
@@ -259,7 +261,7 @@
             width: 100%;
             height: 210px;
             object-fit: cover;
-            object-position: center top; /* Agar wajah bagian atas tidak terpotong */
+            object-position: center top;
             border: 2px solid var(--black-ink);
             border-radius: 8px;
             background-color: var(--yellow-note);
@@ -376,7 +378,7 @@
         .scrap-info-section {
             position: relative;
             max-width: 1150px;
-            margin: 20px auto 60px;
+            margin: 20px auto 45px;
             padding: 0 5%;
             display: grid;
             grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
@@ -416,6 +418,412 @@
         }
         .exp-item:last-child { border-bottom: none; }
         .exp-year { color: var(--purple-ink); font-weight: bold; font-size: 1.1rem; }
+
+        /* --- BAGIAN AMPLOP COKELAT BERTALI (CERTIFICATES ARCHIVE) --- */
+        .certificates-archive-section {
+            max-width: 1150px;
+            margin: 20px auto 70px;
+            padding: 0 5%;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            text-align: center;
+        }
+
+        .kraft-envelope {
+            position: relative;
+            width: 100%;
+            max-width: 470px;
+            height: 295px;
+            background-color: var(--kraft-paper);
+            background-image: radial-gradient(rgba(80, 50, 15, 0.08) 1px, transparent 0);
+            background-size: 14px 14px;
+            border: 3px solid var(--black-ink);
+            border-radius: 10px;
+            box-shadow: 10px 10px 0px var(--black-ink);
+            cursor: pointer;
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+            margin-top: 15px;
+            overflow: hidden;
+            user-select: none;
+        }
+
+        .kraft-envelope:hover {
+            transform: translateY(-6px) rotate(-1deg);
+            box-shadow: 14px 16px 0px var(--purple-ink);
+        }
+
+        /* Tutup Lipatan Atas Amplop */
+        .envelope-flap {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 125px;
+            background: var(--kraft-dark);
+            clip-path: polygon(0 0, 100% 0, 50% 100%);
+            border-bottom: 3px solid var(--black-ink);
+            z-index: 3;
+            transition: transform 0.35s ease;
+            transform-origin: top;
+        }
+
+        .kraft-envelope:hover .envelope-flap {
+            transform: scaleY(0.92);
+        }
+
+        /* Garis Lipatan Bawah Amplop */
+        .envelope-flap-line {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 128px;
+            pointer-events: none;
+            z-index: 4;
+        }
+
+        /* Stiker Label Putih pada Amplop */
+        .envelope-label {
+            position: absolute;
+            top: 18px;
+            left: 18px;
+            background: #FFFFFF;
+            border: 2px solid var(--black-ink);
+            padding: 6px 12px;
+            text-align: left;
+            transform: rotate(-3deg);
+            box-shadow: 3px 3px 0 var(--black-ink);
+            z-index: 6;
+        }
+
+        .envelope-label span {
+            display: block;
+            font-family: 'Fredoka', sans-serif;
+            font-size: 0.72rem;
+            font-weight: 700;
+            letter-spacing: 1px;
+            color: var(--purple-ink);
+        }
+
+        .envelope-label strong {
+            font-family: 'Caveat', cursive;
+            font-size: 1.45rem;
+            line-height: 1;
+            color: var(--black-ink);
+        }
+
+        /* Stempel Merah "VERIFIED" */
+        .envelope-stamp {
+            position: absolute;
+            top: 20px;
+            right: 20px;
+            border: 2.5px dashed #C0392B;
+            color: #C0392B;
+            font-family: 'Fredoka', sans-serif;
+            font-weight: 700;
+            font-size: 0.75rem;
+            padding: 5px 9px;
+            transform: rotate(10deg);
+            border-radius: 6px;
+            z-index: 6;
+            background: rgba(255,255,255,0.35);
+        }
+
+        /* Kancing Merah & Tali Pengikat Tengah (String & Washer) */
+        .string-tie-assembly {
+            position: absolute;
+            top: 104px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 80px;
+            height: 115px;
+            z-index: 7;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: space-between;
+        }
+
+        .washer-btn {
+            width: 28px;
+            height: 28px;
+            background: #E74C3C;
+            border: 2.5px solid var(--black-ink);
+            border-radius: 50%;
+            box-shadow: 2px 2px 0 var(--black-ink);
+            position: relative;
+            z-index: 3;
+            transition: transform 0.4s ease;
+        }
+
+        .washer-btn::after {
+            content: '';
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            width: 7px;
+            height: 7px;
+            background: var(--black-ink);
+            border-radius: 50%;
+        }
+
+        .kraft-envelope:hover .washer-btn {
+            transform: rotate(180deg);
+        }
+
+        /* Tali Melingkar di Antara Dua Kancing */
+        .string-loop {
+            position: absolute;
+            top: 12px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 14px;
+            height: 90px;
+            border: 2.5px solid #F9F5EB;
+            border-radius: 12px;
+            box-shadow: 0 0 0 1.5px var(--black-ink);
+            z-index: 2;
+            transition: transform 0.35s ease;
+        }
+
+        .kraft-envelope:hover .string-loop {
+            transform: translateX(-50%) scaleX(1.35) rotate(8deg);
+        }
+
+        /* Ikon Kursor Klik Minimalis di Pojok Kanan Bawah Amplop */
+        .envelope-cursor-icon {
+            position: absolute;
+            bottom: 16px;
+            right: 18px;
+            width: 44px;
+            height: 44px;
+            background: var(--yellow-note);
+            border: 2.5px solid var(--black-ink);
+            border-radius: 50%;
+            box-shadow: 3px 3px 0 var(--black-ink);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            z-index: 6;
+            transition: transform 0.25s ease, background 0.25s ease;
+        }
+
+        .envelope-cursor-icon svg {
+            width: 22px;
+            height: 22px;
+            fill: var(--black-ink);
+            transition: fill 0.25s ease;
+        }
+
+        .kraft-envelope:hover .envelope-cursor-icon {
+            background: var(--purple-ink);
+            transform: scale(1.12) rotate(-10deg);
+        }
+
+        .kraft-envelope:hover .envelope-cursor-icon svg {
+            fill: #FFFFFF;
+        }
+
+        /* --- MODAL POP-UP ISI AMPLOP SERTIFIKAT --- */
+        .cert-modal-overlay {
+            position: fixed;
+            inset: 0;
+            background: rgba(26, 26, 26, 0.78);
+            backdrop-filter: blur(4px);
+            z-index: 2000;
+            display: none;
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
+            animation: fadeInModal 0.25s ease;
+        }
+
+        .cert-modal-overlay.open {
+            display: flex;
+        }
+
+        @keyframes fadeInModal {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+
+        .cert-modal-box {
+            position: relative;
+            width: 100%;
+            max-width: 960px;
+            max-height: 88vh;
+            background-color: var(--paper-bg);
+            background-image: radial-gradient(rgba(0,0,0,0.06) 1px, transparent 0);
+            background-size: 20px 20px;
+            border: 4px solid var(--black-ink);
+            box-shadow: 12px 12px 0px var(--yellow-note);
+            padding: 30px;
+            overflow-y: auto;
+            animation: popUpCard 0.3s cubic-bezier(0.18, 0.89, 0.32, 1.28);
+        }
+
+        @keyframes popUpCard {
+            from { transform: scale(0.88) translateY(20px); opacity: 0; }
+            to { transform: scale(1) translateY(0); opacity: 1; }
+        }
+
+        .cert-modal-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border-bottom: 3px dashed var(--black-ink);
+            padding-bottom: 14px;
+            margin-bottom: 24px;
+            gap: 15px;
+        }
+
+        .cert-modal-header h3 {
+            font-family: 'Caveat', cursive;
+            font-size: 2.3rem;
+            color: var(--purple-ink);
+        }
+
+        .close-modal-btn {
+            background: #E74C3C;
+            color: #FFFFFF;
+            border: 2.5px solid var(--black-ink);
+            box-shadow: 3px 3px 0 var(--black-ink);
+            font-family: 'Fredoka', sans-serif;
+            font-weight: 700;
+            font-size: 1rem;
+            padding: 8px 16px;
+            cursor: pointer;
+            transition: 0.15s;
+        }
+
+        .close-modal-btn:hover {
+            background: var(--black-ink);
+            transform: translate(-1px, -1px);
+        }
+
+        .cert-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(210px, 1fr));
+            gap: 20px;
+        }
+
+        .cert-card {
+            background: #FFFFFF;
+            border: 2.5px solid var(--black-ink);
+            box-shadow: 5px 5px 0 var(--black-ink);
+            padding: 12px;
+            text-align: left;
+            cursor: pointer;
+            transition: transform 0.2s, box-shadow 0.2s;
+            position: relative;
+        }
+
+        .cert-card:hover {
+            transform: translateY(-4px) rotate(-1deg);
+            box-shadow: 8px 8px 0 var(--purple-ink);
+            background: #FFFDF5;
+        }
+
+        .cert-card img {
+            width: 100%;
+            height: 145px;
+            object-fit: cover;
+            border: 2px solid var(--black-ink);
+            margin-bottom: 10px;
+            background: #eee;
+        }
+
+        .cert-issuer {
+            display: inline-block;
+            background: var(--yellow-note);
+            border: 1.5px solid var(--black-ink);
+            font-size: 0.78rem;
+            font-weight: bold;
+            padding: 2px 8px;
+            margin-bottom: 6px;
+        }
+
+        .cert-title {
+            font-family: 'Fredoka', sans-serif;
+            font-size: 1rem;
+            color: var(--black-ink);
+            margin-bottom: 4px;
+            line-height: 1.3;
+        }
+
+        .cert-date {
+            font-size: 0.9rem;
+            color: #555;
+        }
+
+        /* Lightbox Full-screen Gambar Sertifikat + Slider Multi-Halaman */
+        .cert-lightbox {
+            position: fixed;
+            inset: 0;
+            background: rgba(0, 0, 0, 0.9);
+            z-index: 3000;
+            display: none;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            padding: 25px;
+        }
+
+        .cert-lightbox.open {
+            display: flex;
+        }
+
+        .lightbox-stage {
+            position: relative;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            max-width: 92%;
+        }
+
+        .cert-lightbox img {
+            max-width: 100%;
+            max-height: 74vh;
+            border: 4px solid var(--yellow-note);
+            box-shadow: 0 10px 30px rgba(0,0,0,0.8);
+            margin-bottom: 15px;
+        }
+
+        .slide-arrow-btn {
+            position: absolute;
+            top: 50%;
+            transform: translateY(-65%);
+            width: 46px;
+            height: 46px;
+            border: 2.5px solid var(--black-ink);
+            background: var(--yellow-note);
+            box-shadow: 3px 3px 0 var(--black-ink);
+            font-size: 1.2rem;
+            font-weight: bold;
+            cursor: pointer;
+            z-index: 10;
+            display: none;
+            transition: 0.15s;
+        }
+
+        .slide-arrow-btn:hover {
+            background: #FFFFFF;
+            transform: translateY(-65%) scale(1.08);
+        }
+
+        .slide-arrow-btn.prev { left: -20px; }
+        .slide-arrow-btn.next { right: -20px; }
+
+        .cert-lightbox-caption {
+            color: #FFFFFF;
+            text-align: center;
+            font-family: 'Fredoka', sans-serif;
+            font-size: 1.1rem;
+            margin-bottom: 12px;
+            max-width: 800px;
+        }
 
         /* --- EFEK KERTAS ROBEK --- */
         .torn-paper-top {
@@ -793,11 +1201,12 @@
 
     <!-- NAVIGASI -->
     <header>
-        <div class="logo">GALIL.ZINE</div>
+        <div class="logo">MY.PORTO</div>
         <nav>
             <ul>
                 <li><a href="#home">Home</a></li>
                 <li><a href="#about">About Me</a></li>
+                <li><a href="#certificates">Certificates</a></li>
                 <li><a href="#work">Selected Work</a></li>
                 <li><a href="#contact">Contact</a></li>
             </ul>
@@ -857,7 +1266,6 @@
                 <div class="lanyard-strap"></div>
                 <div class="id-card">
                     <div class="id-card-slot"></div>
-                    <!-- Sudah diperbaiki menggunakan path relatif (satu folder dengan index.html) -->
                     <img src="foto-galil.jpeg" alt="Foto Galil" class="id-photo">
                     <div class="id-name">Galil Fakhri</div>
                     <div class="id-role">AI Major • UMN '26</div>
@@ -923,6 +1331,65 @@
             </div>
         </div>
     </section>
+
+    <!-- BAGIAN AMPLOP COKELAT BERTALI (CERTIFICATES) -->
+    <section class="certificates-archive-section" id="certificates">
+        <h2 class="hand-heading" style="font-size: 2.8rem;">Certificates & Achievements 🏅</h2>
+        <p style="font-size: 1.15rem; max-width: 550px; margin-bottom: 10px;">
+            Kumpulan sertifikat pelatihan, kompetisi, dan pencapaian yang tersimpan rapi.
+        </p>
+
+        <!-- Amplop Kraft String-Tie -->
+        <div class="kraft-envelope" id="openCertEnvelope" role="button" tabindex="0" aria-label="Buka Amplop Sertifikat">
+            <div class="envelope-flap"></div>
+            <svg class="envelope-flap-line" viewBox="0 0 470 128" preserveAspectRatio="none">
+                <polyline points="0,0 235,125 470,0" fill="none" stroke="#1A1A1A" stroke-width="3"/>
+            </svg>
+
+            <div class="envelope-label">
+                <span>ARCHIVE NO. 2026</span>
+                <strong>Galil's Certificates</strong>
+            </div>
+
+            <div class="envelope-stamp">VERIFIED<br>DOCS ✦</div>
+
+            <!-- Kancing Pengait Merah & Benang Tali -->
+            <div class="string-tie-assembly">
+                <div class="washer-btn"></div>
+                <div class="string-loop"></div>
+                <div class="washer-btn"></div>
+            </div>
+
+            <!-- Ikon Kursor Klik Minimalis -->
+            <div class="envelope-cursor-icon" title="Buka Amplop">
+                <svg viewBox="0 0 24 24">
+                    <path d="M9 11.24V7.5C9 6.12 10.12 5 11.5 5S14 6.12 14 7.5v3.74c1.21-.81 2-2.18 2-3.74C16 5.01 13.99 3 11.5 3S7 5.01 7 7.5c0 1.56.79 2.93 2 3.74zm9.84 4.63l-4.54-2.26c-.17-.07-.35-.11-.54-.11H13v-6c0-.83-.67-1.5-1.5-1.5S10 6.67 10 7.5v10.74l-3.43-.72c-.08-.01-.15-.03-.24-.03-.31 0-.59.13-.79.33l-.79.8 4.94 4.94c.27.27.65.44 1.06.44h6.79c.75 0 1.33-.55 1.44-1.28l.75-5.27c.01-.07.02-.14.02-.2 0-.62-.38-1.16-.91-1.38z"/>
+                </svg>
+            </div>
+        </div>
+    </section>
+
+    <!-- MODAL POP-UP DAFTAR SERTIFIKAT -->
+    <div class="cert-modal-overlay" id="certModalOverlay">
+        <div class="cert-modal-box">
+            <div class="cert-modal-header">
+                <h3>📜 Isi Amplop Sertifikat Galil</h3>
+                <button class="close-modal-btn" id="closeCertModal">✕ Tutup Amplop</button>
+            </div>
+            <div class="cert-grid" id="certGridContainer"></div>
+        </div>
+    </div>
+
+    <!-- LIGHTBOX PRATINJAU PENUH + SLIDER MULTI-HALAMAN -->
+    <div class="cert-lightbox" id="certLightbox">
+        <div class="lightbox-stage">
+            <button class="slide-arrow-btn prev" id="prevSlideBtn" title="Halaman Sebelumnya">◀</button>
+            <img src="" alt="Detail Sertifikat" id="lightboxImg">
+            <button class="slide-arrow-btn next" id="nextSlideBtn" title="Halaman Berikutnya">▶</button>
+        </div>
+        <div class="cert-lightbox-caption" id="lightboxCaption">Judul Sertifikat</div>
+        <button class="close-modal-btn" id="closeLightbox">✕ Kembali ke Daftar</button>
+    </div>
 
     <div class="torn-paper-top" id="work"></div>
 
@@ -998,13 +1465,167 @@
         </div>
     </footer>
 
-    <!-- JAVASCRIPT UNTUK KINCIR PORTOFOLIO -->
+    <!-- JAVASCRIPT UNTUK AMPLOP SERTIFIKAT & KINCIR PORTOFOLIO -->
     <script>
+        // --- 1. DATA 8 SERTIFIKAT (Mendukung 1 gambar maupun banyak halaman sekaligus) ---
+        const certificatesData = [
+            {
+                title: "3D Photography Competition Immersive Fiesta",
+                issuer: "PENS",
+                year: "2024",
+                images: ["sertifikat1.jpeg"]
+            },
+            {
+                title: "3D Walking Loop Animation Competition Immersive Fiesta",
+                issuer: "PENS",
+                year: "2025",
+                images: ["sertifikat 2.jpeg"]
+            },
+            {
+                title: "Pelatihan Level Dasar AI & Machine Learning Amazon Web Services AI Academy",
+                issuer: "AWS AI Academy & Dicoding",
+                year: "2026",
+                images: ["SErtifikat 3.jpeg"]
+            },
+            {
+                title: "Pelatihan Level Mahir (Expert) AI & Machine Learning Amazon Web Services AI Academy",
+                issuer: "AWS AI Academy & Dicoding",
+                year: "2026",
+                images: ["sertifikat 4.jpeg"]
+            },
+            {
+                title: "Spec-Driven Development With Kiro",
+                issuer: "AWS,Kiro & dicoding",
+                year: "2026",
+                // Contoh jika sertifikat ke-5 punya 3 halaman (bisa digeser kanan-kiri):
+                images: ["sertifikat5.jpg"]
+            },
+            {
+                title: "Fundamental Deep Learning AWS AI Academy",
+                issuer: "AWS,Google,dicoding",
+                year: "2026",
+                images: ["sertifikat6.jpeg","sertifikat6-2.jpeg","sertifikat6-3.jpeg"]
+            },
+            {
+                title: "Participation in Spaghetti Bridge Competition",
+                issuer: "Universitas Pelita Harapan",
+                year: "2025",
+                images: ["sertifikat7.jpeg"]
+            },
+            {
+                title: "Partiicipation in Nvidia RTX AI pc day",
+                issuer: "UPH,Nvidia",
+                year: "2026",
+                images: ["sertifikat8.jpeg"]
+            },
+            {
+                title: "Siswa Terverifikasi Gemini Universitas",
+                issuer: "UMN ,Google",
+                year: "2026",
+                images: ["sertifikat9.jpg"]
+            }
+
+        ];
+
+        const openCertEnvelope = document.getElementById('openCertEnvelope');
+        const certModalOverlay = document.getElementById('certModalOverlay');
+        const closeCertModal = document.getElementById('closeCertModal');
+        const certGridContainer = document.getElementById('certGridContainer');
+
+        const certLightbox = document.getElementById('certLightbox');
+        const lightboxImg = document.getElementById('lightboxImg');
+        const lightboxCaption = document.getElementById('lightboxCaption');
+        const closeLightbox = document.getElementById('closeLightbox');
+        const prevSlideBtn = document.getElementById('prevSlideBtn');
+        const nextSlideBtn = document.getElementById('nextSlideBtn');
+
+        let activeCert = null;
+        let currentSlideIndex = 0;
+
+        function updateLightboxSlide() {
+            if (!activeCert) return;
+            const totalSlides = activeCert.images.length;
+            lightboxImg.src = activeCert.images[currentSlideIndex];
+
+            if (totalSlides > 1) {
+                prevSlideBtn.style.display = "block";
+                nextSlideBtn.style.display = "block";
+                lightboxCaption.textContent = `${activeCert.title} — ${activeCert.issuer} (${activeCert.year}) • Halaman ${currentSlideIndex + 1} / ${totalSlides}`;
+            } else {
+                prevSlideBtn.style.display = "none";
+                nextSlideBtn.style.display = "none";
+                lightboxCaption.textContent = `${activeCert.title} — ${activeCert.issuer} (${activeCert.year})`;
+            }
+        }
+
+        // Render 8 kartu sertifikat ke dalam modal amplop
+        certificatesData.forEach((cert) => {
+            const totalHal = cert.images.length;
+            const card = document.createElement('div');
+            card.className = 'cert-card';
+            card.innerHTML = `
+                <img src="${cert.images[0]}" alt="${cert.title}">
+                <span class="cert-issuer">${cert.issuer}${totalHal > 1 ? ` • ${totalHal} Hal` : ''}</span>
+                <div class="cert-title">${cert.title}</div>
+                <div class="cert-date">Tahun: ${cert.year} • <i>Klik untuk ${totalHal > 1 ? 'lihat & geser' : 'perbesar'}</i></div>
+            `;
+
+            card.addEventListener('click', () => {
+                activeCert = cert;
+                currentSlideIndex = 0;
+                updateLightboxSlide();
+                certLightbox.classList.add('open');
+            });
+
+            certGridContainer.appendChild(card);
+        });
+
+        prevSlideBtn.addEventListener('click', (e) => {
+            e.stopPropagation();
+            if (!activeCert) return;
+            currentSlideIndex = (currentSlideIndex - 1 + activeCert.images.length) % activeCert.images.length;
+            updateLightboxSlide();
+        });
+
+        nextSlideBtn.addEventListener('click', (e) => {
+            e.stopPropagation();
+            if (!activeCert) return;
+            currentSlideIndex = (currentSlideIndex + 1) % activeCert.images.length;
+            updateLightboxSlide();
+        });
+
+        window.addEventListener('keydown', (e) => {
+            if (!certLightbox.classList.contains('open') || !activeCert || activeCert.images.length <= 1) return;
+            if (e.key === 'ArrowLeft') prevSlideBtn.click();
+            if (e.key === 'ArrowRight') nextSlideBtn.click();
+        });
+
+        openCertEnvelope.addEventListener('click', () => {
+            certModalOverlay.classList.add('open');
+        });
+
+        closeCertModal.addEventListener('click', () => {
+            certModalOverlay.classList.remove('open');
+        });
+
+        certModalOverlay.addEventListener('click', (e) => {
+            if (e.target === certModalOverlay) certModalOverlay.classList.remove('open');
+        });
+
+        closeLightbox.addEventListener('click', () => {
+            certLightbox.classList.remove('open');
+        });
+
+        certLightbox.addEventListener('click', (e) => {
+            if (e.target === certLightbox) certLightbox.classList.remove('open');
+        });
+
+        // --- 2. DATA KINCIR PROYEK ---
         const projectsData = [
             {
                 title: "Interactive Puzzle Camera",
                 tag: "MediaPipe AI • Computer Vision",
-                desc: "Game puzzle kamera interaktif berbasis hand-tracking! Cubit potongan wajahmu di udara untuk menyusunnya kembali.",
+                desc: "Interactive hand-tracking camera puzzle game! Pinch your face pieces in mid-air to put them back together.",
                 img: "https://images.unsplash.com/photo-1677442136019-21780ecad995?q=80&w=800&auto=format&fit=crop",
                 link: "puzzle-cam.html"
             },
