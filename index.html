@@ -39,6 +39,30 @@
             background-size: 24px 24px, 100% 32px;
         }
 
+        /* --- TRANSISI FADE-IN SECTION --- */
+        section, footer {
+            opacity: 0;
+            transform: translateY(28px);
+            transition: opacity 0.75s cubic-bezier(0.22, 1, 0.36, 1), transform 0.75s cubic-bezier(0.22, 1, 0.36, 1);
+        }
+
+        section.visible, footer.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        /* --- EFEK SOROTAN KREATIF SAAT NAVIGASI MENDARAT DI SECTION --- */
+        @keyframes scrapbookArrive {
+            0% { transform: scale(1); }
+            35% { transform: scale(1.018) rotate(-0.5deg); }
+            70% { transform: scale(0.995) rotate(0.3deg); }
+            100% { transform: scale(1) rotate(0deg); }
+        }
+
+        .section-arrived {
+            animation: scrapbookArrive 0.65s cubic-bezier(0.34, 1.56, 0.64, 1);
+        }
+
         a { text-decoration: none; color: inherit; }
         ul { list-style: none; }
 
@@ -56,6 +80,18 @@
             margin: 0 25px;
             z-index: 1000;
             transform: rotate(-0.4deg);
+            overflow: hidden;
+        }
+
+        /* Garis Progres Scroll di Bawah Navbar */
+        .nav-scroll-progress {
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            height: 4px;
+            width: 0%;
+            background: linear-gradient(90deg, var(--purple-ink), var(--yellow-note));
+            transition: width 0.08s linear;
         }
 
         .logo {
@@ -65,21 +101,33 @@
             letter-spacing: -1px;
         }
 
-        nav ul { display: flex; gap: 12px; flex-wrap: wrap; }
+        nav ul { display: flex; gap: 10px; flex-wrap: wrap; }
         
         nav a {
+            position: relative;
             font-family: 'Caveat', cursive;
             font-size: 1.45rem;
             font-weight: 700;
-            padding: 4px 12px;
+            padding: 4px 13px;
             border-radius: 6px;
-            transition: 0.2s;
+            border: 2px solid transparent;
+            display: inline-block;
+            transition: transform 0.25s cubic-bezier(0.34, 1.56, 0.64, 1), background 0.2s, box-shadow 0.2s, border-color 0.2s;
         }
 
         nav a:hover {
             background: var(--yellow-note);
             transform: rotate(-3deg) scale(1.08);
             box-shadow: 2px 2px 0 var(--black-ink);
+        }
+
+        /* Penanda Menu Aktif (Gaya Stiker Kuning Tertempel) */
+        nav a.active-nav {
+            background: var(--yellow-note);
+            border: 2px solid var(--black-ink);
+            box-shadow: 3px 3px 0 var(--black-ink);
+            transform: rotate(-2deg);
+            color: var(--black-ink);
         }
 
         /* --- HERO SECTION (Gaya Tipografi PORTFOLIO Bertumpuk + Doodles) --- */
@@ -288,6 +336,7 @@
             border: 2.5px solid var(--black-ink);
             box-shadow: 6px 6px 0px var(--purple-ink);
             position: relative;
+            transition: box-shadow 0.4s ease;
         }
 
         .doodle-arrow-about {
@@ -1086,18 +1135,6 @@
             transform: translate(-1px, -1px);
         }
 
-        .scroll-hint {
-            position: absolute;
-            bottom: 18px;
-            left: 35px;
-            font-size: 1.05rem;
-            color: #FFFFFF;
-            background: rgba(0,0,0,0.4);
-            padding: 5px 12px;
-            border-radius: 6px;
-            pointer-events: none;
-        }
-
         /* --- FOOTER --- */
         .torn-paper-bottom {
             width: 100%;
@@ -1115,12 +1152,13 @@
             position: relative;
             max-width: 1100px;
             margin: 30px auto 50px;
-            padding: 30px 5%;
+            padding: 35px 5%;
             display: flex;
             justify-content: space-between;
             align-items: center;
             flex-wrap: wrap;
             gap: 20px;
+            border-radius: 12px;
         }
 
         .footer-note-left {
@@ -1192,7 +1230,6 @@
             .wheel-pivot, .wheel-track { left: 50%; top: -200px; }
             .wheel-curved-text { left: 50%; margin-left: -355px; top: -200px; }
             .project-preview-panel { width: 100%; max-width: 100%; }
-            .scroll-hint { display: none; }
             footer { flex-direction: column; text-align: center; }
         }
     </style>
@@ -1200,21 +1237,22 @@
 <body>
 
     <!-- NAVIGASI -->
-    <header>
+    <header id="topNavbar">
         <div class="logo">MY.PORTO</div>
         <nav>
             <ul>
-                <li><a href="#home">Home</a></li>
+                <li><a href="#home" class="active-nav">Home</a></li>
                 <li><a href="#about">About Me</a></li>
                 <li><a href="#certificates">Certificates</a></li>
                 <li><a href="#work">Selected Work</a></li>
                 <li><a href="#contact">Contact</a></li>
             </ul>
         </nav>
+        <div class="nav-scroll-progress" id="navScrollProgress"></div>
     </header>
 
     <!-- HERO SECTION -->
-    <section class="hero" id="home">
+    <section class="hero visible" id="home">
         <div class="doodle-ideas">
             ideas ✦<br><u>create</u><br>inspire
         </div>
@@ -1254,7 +1292,7 @@
             <span class="letter-box l-9">O</span>
         </div>
 
-        <div class="role-ribbon">AI STUDENT & CREATIVE WEB DEVELOPER</div>
+        <div class="role-ribbon">AI STUDENT & TECHNOLOGY ENTHUSIAST</div>
 
         <svg class="doodle-underline" viewBox="0 0 200 20" fill="none" stroke="#4A3B9C" stroke-width="3">
             <path d="M5 10 Q 25 2, 45 10 T 85 10 T 125 10 T 165 10 T 195 10" stroke-linecap="round"/>
@@ -1283,7 +1321,7 @@
 
                 <h2 class="hand-heading">About me ✎</h2>
                 <p>
-                    Hai! Aku <b>Galil</b> (18 tahun), mahasiswa aktif <b>Artificial Intelligence</b> di Universitas Multimedia Nusantara Angkatan 26, tinggal di Tangerang. Aku suka menggabungkan logika pemrograman dengan desain visual yang kreatif dan interaktif!
+                    Hai! i'm <b>Galil</b> (18 years old), an Active Majoring in <b>Artificial Intelligence</b> at Universitas Multimedia Nusantara (Class of 2026), currently living in Tangerang. I enjoy combining programming logic with creative, interactive visual design!
                 </p>
                 <div class="quote-highlight">
                     "Code is not just how it works under the hood, it's how people feel when using it."
@@ -1295,8 +1333,8 @@
                 <div class="push-pin"></div>
                 <h4>Creative Ideas, Real Impact!</h4>
                 <p>
-                    ✦ Lahir tahun 2008<br>
-                    ✦ Web & UI Enthusiast<br>
+                    ✦ Born in 2008<br>
+                    ✦ AI & Technology Enthusiast<br>
                     ✦ Coffee & Coding<br>
                     ✦ Open for collab!
                 </p>
@@ -1307,27 +1345,27 @@
     <!-- BAGIAN SKILLS & EXPERIENCE -->
     <section class="scrap-info-section">
         <div class="scrap-column" style="transform: rotate(-0.8deg);">
-            <h3 class="hand-heading" style="font-size: 2.2rem;">Tech & Tools 🛠️</h3>
+            <h3 class="hand-heading" style="font-size: 2.2rem;">Tools & Skill</h3>
             <p style="font-size: 1.1rem;">Senjata utama yang sering aku pakai ngoding & desain:</p>
             <div class="skill-badges">
-                <span class="skill-square">HTML5</span>
-                <span class="skill-square">CSS3</span>
-                <span class="skill-square">JavaScript</span>
+                <span class="skill-square">Machine Learning</span>
+                <span class="skill-square">Deep Learning</span>
+                <span class="skill-square">Sentiment Analysis</span>
                 <span class="skill-square">Python</span>
                 <span class="skill-square">Git & GitHub</span>
-                <span class="skill-square">UI/UX</span>
+                <span class="skill-square">Recomendation system</span>
             </div>
         </div>
 
         <div class="scrap-column" style="transform: rotate(0.8deg);">
             <h3 class="hand-heading" style="font-size: 2.2rem;">Journey & Focus 📌</h3>
             <div class="exp-item">
-                <div class="exp-year">2026 - Sekarang</div>
-                <div><b>Mahasiswa Artificial Intelligence</b> — Universitas Multimedia Nusantara</div>
+                <div class="exp-year">2026 - Current</div>
+                <div><b>Artificial Intelligence Student</b> — Universitas Multimedia Nusantara</div>
             </div>
             <div class="exp-item">
                 <div class="exp-year">Focus Area</div>
-                <div><b>Frontend Web & AI Projects</b> — Membangun aplikasi web interaktif & cerdas</div>
+                <div><b>Machine Learning & Deep Learning </b> — Delving into data modeling and artificial neural networks to build AI-based solutions.</div>
             </div>
         </div>
     </section>
@@ -1336,7 +1374,7 @@
     <section class="certificates-archive-section" id="certificates">
         <h2 class="hand-heading" style="font-size: 2.8rem;">Certificates & Achievements 🏅</h2>
         <p style="font-size: 1.15rem; max-width: 550px; margin-bottom: 10px;">
-            Kumpulan sertifikat pelatihan, kompetisi, dan pencapaian yang tersimpan rapi.
+            A collection of certificates for training, competitions, and achievements.
         </p>
 
         <!-- Amplop Kraft String-Tie -->
@@ -1395,7 +1433,7 @@
 
     <!-- SELECTED WORK (FERRIS WHEEL) -->
     <section class="wheel-section" id="wheelSection">
-        <h2 class="section-heading-wheel">Selected Work 👑</h2>
+        <h2 class="section-heading-wheel">Selected Work 📄</h2>
 
         <div class="wheel-scroll-zone" id="wheelScrollZone"></div>
 
@@ -1412,8 +1450,6 @@
 
         <div class="wheel-track"></div>
         <div class="wheel-pivot" id="wheelPivot"></div>
-
-        <span class="scroll-hint">↕️ Scroll di area kincir untuk memutar (scroll di kanan untuk turun)</span>
 
         <div class="project-preview-panel">
             <div class="tape-top"></div>
@@ -1441,7 +1477,7 @@
         </div>
         
         <div class="social-links">
-            <a href="#" target="_blank" class="social-icon-btn instagram" title="Instagram" aria-label="Instagram">
+            <a href="https://www.instagram.com/_9ali1ol3o?fqnt=MWF4bmhvZXN0dXhjOQ==" target="_blank" class="social-icon-btn instagram" title="Instagram" aria-label="Instagram">
                 <svg viewBox="0 0 24 24">
                     <path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zm0 5.838c-3.403 0-6.162 2.759-6.162 6.162s2.759 6.163 6.162 6.163 6.162-2.759 6.162-6.163c0-3.403-2.759-6.162-6.162-6.162zm0 10.162c-2.209 0-4-1.79-4-4 0-2.209 1.791-4 4-4s4 1.791 4 4c0 2.21-1.791 4-4 4zm6.406-11.845c-.796 0-1.441.645-1.441 1.44s.645 1.44 1.441 1.44c.795 0 1.439-.645 1.439-1.44s-.644-1.44-1.439-1.44z"/>
                 </svg>
@@ -1465,9 +1501,9 @@
         </div>
     </footer>
 
-    <!-- JAVASCRIPT UNTUK AMPLOP SERTIFIKAT & KINCIR PORTOFOLIO -->
+    <!-- JAVASCRIPT UNTUK AMPLOP SERTIFIKAT, KINCIR & NAVIGASI SMOOTH -->
     <script>
-        // --- 1. DATA 8 SERTIFIKAT (Mendukung 1 gambar maupun banyak halaman sekaligus) ---
+        // --- 1. DATA SERTIFIKAT (Mendukung 1 gambar maupun banyak halaman sekaligus) ---
         const certificatesData = [
             {
                 title: "3D Photography Competition Immersive Fiesta",
@@ -1485,7 +1521,7 @@
                 title: "Pelatihan Level Dasar AI & Machine Learning Amazon Web Services AI Academy",
                 issuer: "AWS AI Academy & Dicoding",
                 year: "2026",
-                images: ["sertifikat 3.jpeg"]
+                images: ["SErtifikat 3.jpeg"]
             },
             {
                 title: "Pelatihan Level Mahir (Expert) AI & Machine Learning Amazon Web Services AI Academy",
@@ -1495,16 +1531,15 @@
             },
             {
                 title: "Spec-Driven Development With Kiro",
-                issuer: "AWS,Kiro & dicoding",
+                issuer: "AWS, Kiro & Dicoding",
                 year: "2026",
-                // Contoh jika sertifikat ke-5 punya 3 halaman (bisa digeser kanan-kiri):
                 images: ["sertifikat5.jpg"]
             },
             {
                 title: "Fundamental Deep Learning AWS AI Academy",
-                issuer: "AWS,Google,dicoding",
+                issuer: "AWS, Google, Dicoding",
                 year: "2026",
-                images: ["sertifikat6.jpeg","sertifikat6-2.jpeg","sertifikat6-3.jpeg"]
+                images: ["sertifikat6.jpeg", "sertifikat6-2.jpeg", "sertifikat6-3.jpeg"]
             },
             {
                 title: "Participation in Spaghetti Bridge Competition",
@@ -1513,18 +1548,17 @@
                 images: ["sertifikat7.jpeg"]
             },
             {
-                title: "Partiicipation in Nvidia RTX AI pc day",
-                issuer: "UPH,Nvidia",
+                title: "Participation in Nvidia RTX AI PC Day",
+                issuer: "UPH, Nvidia",
                 year: "2026",
                 images: ["sertifikat8.jpeg"]
             },
             {
                 title: "Siswa Terverifikasi Gemini Universitas",
-                issuer: "UMN ,Google",
+                issuer: "UMN, Google",
                 year: "2026",
                 images: ["sertifikat9.jpg"]
             }
-
         ];
 
         const openCertEnvelope = document.getElementById('openCertEnvelope');
@@ -1558,7 +1592,7 @@
             }
         }
 
-        // Render 8 kartu sertifikat ke dalam modal amplop
+        // Render kartu sertifikat ke dalam modal amplop
         certificatesData.forEach((cert) => {
             const totalHal = cert.images.length;
             const card = document.createElement('div');
@@ -1759,6 +1793,111 @@
         });
         document.getElementById('nextWheel').addEventListener('click', () => {
             targetRotation += stepAngle;
+        });
+
+        // --- 3. CUSTOM SMOOTH SCROLL & SCRAPBOOK ARRIVAL TRANSITION ---
+        const navLinks = document.querySelectorAll('nav a[href^="#"]');
+        const scrollProgressBar = document.getElementById('navScrollProgress');
+
+        // Fungsi Easing Kubik (Mulus saat mulai, meluncur lembut, dan mendarat halus)
+        function easeInOutCubic(t) {
+            return t < 0.5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2;
+        }
+
+        function smoothScrollToTarget(targetElement, duration = 950) {
+            const navbarHeight = document.getElementById('topNavbar').offsetHeight + 35;
+            const startPosition = window.pageYOffset;
+            const targetRect = targetElement.getBoundingClientRect().top + startPosition;
+            const maxScroll = document.documentElement.scrollHeight - window.innerHeight;
+            
+            // Pastikan tidak melebihi batas bawah halaman (khususnya saat ke #contact)
+            const destination = Math.min(Math.max(0, targetRect - navbarHeight), maxScroll);
+            const distance = destination - startPosition;
+            let startTime = null;
+
+            function animationStep(currentTime) {
+                if (!startTime) startTime = currentTime;
+                const elapsed = currentTime - startTime;
+                const progress = Math.min(elapsed / duration, 1);
+                const ease = easeInOutCubic(progress);
+
+                window.scrollTo(0, startPosition + distance * ease);
+
+                if (progress < 1) {
+                    requestAnimationFrame(animationStep);
+                } else {
+                    // Memunculkan section & memberi efek animasi "kertas tertempel" saat tiba
+                    targetElement.classList.add('visible');
+                    targetElement.classList.remove('section-arrived');
+                    void targetElement.offsetWidth; // trigger reflow agar animasi bisa diulang
+                    targetElement.classList.add('section-arrived');
+                }
+            }
+
+            requestAnimationFrame(animationStep);
+        }
+
+        navLinks.forEach(anchor => {
+            anchor.addEventListener('click', function(e) {
+                e.preventDefault();
+                const targetId = this.getAttribute('href');
+                const targetSection = document.querySelector(targetId);
+
+                if (targetSection) {
+                    // Perbarui stiker aktif di navbar seketika
+                    navLinks.forEach(link => link.classList.remove('active-nav'));
+                    this.classList.add('active-nav');
+
+                    // Jika menuju #work, arahkan tepat ke wheelSection
+                    const actualTarget = targetId === '#work' ? document.getElementById('wheelSection') : targetSection;
+                    
+                    // Durasi dinamis berdasarkan jarak gulir agar tetap mulus meski jauh ke footer
+                    const distancePx = Math.abs(actualTarget.getBoundingClientRect().top);
+                    const dynamicDuration = Math.min(1250, Math.max(650, distancePx * 0.45));
+
+                    smoothScrollToTarget(actualTarget, dynamicDuration);
+                }
+            });
+        });
+
+        // Observer untuk auto fade-in saat scroll manual
+        const revealObserver = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('visible');
+                }
+            });
+        }, { threshold: 0.1 });
+
+        document.querySelectorAll('section, footer').forEach(el => {
+            revealObserver.observe(el);
+        });
+
+        // Update Garis Progres Scroll & Penanda Menu Aktif Otomatis saat Scroll Manual
+        window.addEventListener('scroll', () => {
+            const scrollTop = window.pageYOffset;
+            const docHeight = document.documentElement.scrollHeight - window.innerHeight;
+            const scrollPercent = docHeight > 0 ? (scrollTop / docHeight) * 100 : 0;
+            scrollProgressBar.style.width = `${scrollPercent}%`;
+
+            // Deteksi posisi bagian aktif
+            const sectionIds = ['#home', '#about', '#certificates', '#work', '#contact'];
+            let currentActiveId = '#home';
+
+            if ((window.innerHeight + scrollTop) >= document.documentElement.scrollHeight - 40) {
+                currentActiveId = '#contact';
+            } else {
+                sectionIds.forEach(id => {
+                    const el = document.querySelector(id);
+                    if (el && scrollTop >= el.offsetTop - 220) {
+                        currentActiveId = id;
+                    }
+                });
+            }
+
+            navLinks.forEach(link => {
+                link.classList.toggle('active-nav', link.getAttribute('href') === currentActiveId);
+            });
         });
     </script>
 </body>
