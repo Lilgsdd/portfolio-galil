@@ -1,0 +1,987 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Smart CCTV: Fall Detection Demo - Galil</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@700&family=Fredoka:wght@500;600;700&family=JetBrains+Mono:wght@500;700&family=Patrick+Hand&family=Rubik+Mono+One&display=swap" rel="stylesheet">
+
+    <style>
+        :root {
+            --paper-bg: #F3F1EC;
+            --purple-ink: #4A3B9C;
+            --yellow-note: #F7D046;
+            --black-ink: #1A1A1A;
+            --safe-green: #2ECC71;
+            --danger-red: #E74C3C;
+            --tv-body: #DFC498;      /* Warna bodi TV retro krem/kraft hangat */
+            --tv-dark: #B59563;
+            --tv-bezel: #2B2B30;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: 'Patrick Hand', cursive;
+            background-color: var(--paper-bg);
+            color: var(--black-ink);
+            background-image:
+                radial-gradient(rgba(0,0,0,0.06) 1px, transparent 0),
+                linear-gradient(to bottom, rgba(74, 59, 156, 0.04) 1px, transparent 1px);
+            background-size: 24px 24px, 100% 32px;
+            padding: 25px 4% 65px;
+        }
+
+        /* Top Bar */
+        .top-bar {
+            max-width: 1200px;
+            margin: 0 auto 28px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 15px;
+        }
+
+        .btn-back {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            background: #FFFFFF;
+            border: 3px solid var(--black-ink);
+            box-shadow: 5px 5px 0 var(--black-ink);
+            padding: 10px 18px;
+            font-family: 'Fredoka', sans-serif;
+            font-weight: 700;
+            text-decoration: none;
+            color: var(--black-ink);
+            transform: rotate(-1deg);
+            transition: 0.2s;
+        }
+
+        .btn-back:hover {
+            background: var(--yellow-note);
+            transform: translate(-2px, -2px) rotate(0deg);
+            box-shadow: 7px 7px 0 var(--black-ink);
+        }
+
+        .project-badge {
+            background: var(--purple-ink);
+            color: #FFFFFF;
+            border: 3px solid var(--black-ink);
+            box-shadow: 5px 5px 0 var(--black-ink);
+            padding: 8px 18px;
+            font-family: 'Fredoka', sans-serif;
+            font-weight: 600;
+            transform: rotate(1deg);
+        }
+
+        /* Header Title */
+        .page-header {
+            max-width: 1200px;
+            margin: 0 auto 38px;
+            text-align: center;
+        }
+
+        .page-header h1 {
+            font-family: 'Rubik Mono One', sans-serif;
+            font-size: clamp(1.6rem, 4vw, 2.7rem);
+            color: var(--purple-ink);
+            text-shadow: 3px 3px 0 #FFFFFF, 5px 5px 0 var(--black-ink);
+            margin-bottom: 10px;
+        }
+
+        .page-header p {
+            font-size: 1.25rem;
+            max-width: 680px;
+            margin: 0 auto;
+        }
+
+        /* Main Dashboard Grid */
+        .cctv-workspace {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: 1.55fr 1fr;
+            gap: 36px;
+            align-items: start;
+        }
+
+        /* --- BINGKAI TV TABUNG RETRO (CRT TELEVISION) --- */
+        .retro-tv-stage {
+            position: relative;
+            padding-top: 52px; /* Ruang untuk antena atas */
+        }
+
+        /* Antena Telinga Kelinci di Atas TV */
+        .tv-antennas {
+            position: absolute;
+            top: 4px;
+            left: 44%;
+            transform: translateX(-50%);
+            width: 160px;
+            height: 55px;
+            pointer-events: none;
+            z-index: 1;
+        }
+
+        .antenna-base {
+            position: absolute;
+            bottom: 0;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 46px;
+            height: 16px;
+            background: var(--tv-bezel);
+            border: 3px solid var(--black-ink);
+            border-radius: 12px 12px 0 0;
+        }
+
+        .antenna-rod {
+            position: absolute;
+            bottom: 10px;
+            width: 4px;
+            height: 56px;
+            background: var(--black-ink);
+            border-radius: 4px;
+            transform-origin: bottom center;
+        }
+
+        .antenna-rod::after {
+            content: '';
+            position: absolute;
+            top: -6px;
+            left: -4px;
+            width: 12px;
+            height: 12px;
+            background: var(--yellow-note);
+            border: 2.5px solid var(--black-ink);
+            border-radius: 50%;
+        }
+
+        .antenna-rod.left {
+            left: 68px;
+            transform: rotate(-34deg);
+        }
+
+        .antenna-rod.right {
+            right: 68px;
+            transform: rotate(34deg);
+        }
+
+        /* Bodi Utama TV Tabung */
+        .crt-tv-cabinet {
+            position: relative;
+            background: linear-gradient(145deg, var(--tv-body) 0%, var(--tv-dark) 100%);
+            border: 4px solid var(--black-ink);
+            border-radius: 28px;
+            padding: 22px 22px 24px;
+            box-shadow: 12px 12px 0px var(--black-ink);
+            z-index: 2;
+            transition: box-shadow 0.3s ease, transform 0.3s ease;
+        }
+
+        .crt-tv-cabinet.alert-mode {
+            box-shadow: 12px 12px 0px var(--danger-red);
+            animation: alertShake 0.4s ease;
+        }
+
+        @keyframes alertShake {
+            0%, 100% { transform: translateX(0); }
+            25% { transform: translateX(-5px); }
+            75% { transform: translateX(5px); }
+        }
+
+        /* Selotip Kertas Scrapbook Menempel di Sudut TV */
+        .tv-tape-corner {
+            position: absolute;
+            top: -14px;
+            left: 28px;
+            width: 95px;
+            height: 26px;
+            background: rgba(247, 208, 70, 0.88);
+            border-left: 2px dashed rgba(0,0,0,0.35);
+            border-right: 2px dashed rgba(0,0,0,0.35);
+            transform: rotate(-6deg);
+            z-index: 12;
+        }
+
+        /* Layout Dalam Bodi TV: Layar Kiri + Panel Kenop Kanan */
+        .crt-tv-inner {
+            display: grid;
+            grid-template-columns: 1fr 108px;
+            gap: 16px;
+            align-items: stretch;
+        }
+
+        /* Bingkai Bezel Karet Hitam Sekeliling Tabung Kaca */
+        .crt-bezel {
+            background: var(--tv-bezel);
+            border: 3.5px solid var(--black-ink);
+            border-radius: 24px;
+            padding: 12px;
+            box-shadow: inset 0 4px 10px rgba(0,0,0,0.75);
+        }
+
+        /* Tabung Kaca Cembung (CRT Screen) */
+        .video-screen-wrapper {
+            position: relative;
+            width: 100%;
+            aspect-ratio: 16 / 10;
+            background: #0D0F12;
+            border: 3px solid var(--black-ink);
+            border-radius: 34px / 26px; /* Lengkungan khas layar TV tabung */
+            overflow: hidden;
+            box-shadow:
+                inset 0 0 28px rgba(0, 0, 0, 0.9),
+                0 0 0 2px rgba(255, 255, 255, 0.08);
+        }
+
+        .video-screen-wrapper video {
+            width: 100%;
+            height: 100%;
+            object-fit: contain;
+            display: block;
+            transition: opacity 0.15s ease;
+        }
+
+        /* Efek Kilau Kaca Cembung & Scanlines Halus TV Tabung */
+        .crt-glass-fx {
+            position: absolute;
+            inset: 0;
+            pointer-events: none;
+            border-radius: inherit;
+            background:
+                /* Kilau lengkung kaca atas kiri */
+                radial-gradient(ellipse at 25% 15%, rgba(255, 255, 255, 0.16) 0%, rgba(255, 255, 255, 0.03) 35%, transparent 60%),
+                /* Garis scanline TV tabung tipis */
+                repeating-linear-gradient(
+                    to bottom,
+                    rgba(0, 0, 0, 0) 0px,
+                    rgba(0, 0, 0, 0) 2px,
+                    rgba(0, 0, 0, 0.14) 3px,
+                    rgba(0, 0, 0, 0.14) 4px
+                );
+            box-shadow: inset 0 0 35px rgba(0, 0, 0, 0.65);
+            z-index: 4;
+        }
+
+        /* Efek Semut TV (Static Noise) Singkat saat Pindah Channel */
+        .tv-static-flash {
+            position: absolute;
+            inset: 0;
+            background-image: radial-gradient(rgba(255,255,255,0.85) 1px, transparent 0),
+                              radial-gradient(rgba(180,180,180,0.8) 1px, #111 0);
+            background-size: 6px 6px;
+            background-position: 0 0, 3px 3px;
+            opacity: 0;
+            pointer-events: none;
+            z-index: 6;
+            transition: opacity 0.12s ease;
+        }
+
+        .tv-static-flash.active {
+            opacity: 0.78;
+        }
+
+        /* HUD Overlay CCTV di Tepi Layar (Tengah Bersih) */
+        .hud-overlay {
+            position: absolute;
+            inset: 0;
+            pointer-events: none;
+            padding: 14px 20px;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            font-family: 'JetBrains Mono', monospace;
+            color: #FFFFFF;
+            text-shadow: 1px 1px 3px rgba(0,0,0,0.95);
+            z-index: 5;
+        }
+
+        .hud-top {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            font-size: 0.8rem;
+        }
+
+        .rec-indicator {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            background: rgba(0, 0, 0, 0.6);
+            padding: 3px 9px;
+            border-radius: 6px;
+            border: 1px solid rgba(255,255,255,0.25);
+        }
+
+        .rec-dot {
+            width: 9px;
+            height: 9px;
+            background: #FF3B30;
+            border-radius: 50%;
+            animation: blinkRec 1s infinite;
+        }
+
+        @keyframes blinkRec {
+            0%, 49% { opacity: 1; }
+            50%, 100% { opacity: 0.2; }
+        }
+
+        .hud-bottom {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            font-size: 0.76rem;
+            opacity: 0.92;
+        }
+
+        /* Panel Samping Kanan TV Tabung (Kenop Putar & Speaker) */
+        .crt-side-deck {
+            background: #C9A874;
+            border: 3px solid var(--black-ink);
+            border-radius: 16px;
+            padding: 12px 8px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: space-between;
+            gap: 10px;
+            box-shadow: inset 0 2px 5px rgba(0,0,0,0.2);
+        }
+
+        .tv-brand-tag {
+            background: var(--black-ink);
+            color: var(--yellow-note);
+            font-family: 'Rubik Mono One', sans-serif;
+            font-size: 0.58rem;
+            padding: 4px 6px;
+            border-radius: 4px;
+            letter-spacing: 0.5px;
+            text-align: center;
+            width: 100%;
+        }
+
+        /* Kenop Putar Saluran Interaktif */
+        .dial-group {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 4px;
+        }
+
+        .dial-label {
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 0.65rem;
+            font-weight: 700;
+            color: var(--black-ink);
+        }
+
+        .rotary-knob {
+            width: 54px;
+            height: 54px;
+            border-radius: 50%;
+            background: radial-gradient(circle at 35% 35%, #555, #1D1D20);
+            border: 3px solid var(--black-ink);
+            box-shadow: 3px 3px 0 var(--black-ink);
+            position: relative;
+            cursor: pointer;
+            transition: transform 0.35s cubic-bezier(0.34, 1.56, 0.64, 1);
+        }
+
+        .rotary-knob:hover {
+            filter: brightness(1.12);
+        }
+
+        /* Garis penunjuk putih pada kenop putar */
+        .rotary-knob::after {
+            content: '';
+            position: absolute;
+            top: 5px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 4px;
+            height: 16px;
+            background: var(--yellow-note);
+            border-radius: 2px;
+        }
+
+        /* Lampu LED Status TV */
+        .tv-led-box {
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            background: #222;
+            padding: 4px 8px;
+            border-radius: 20px;
+            border: 2px solid var(--black-ink);
+        }
+
+        .tv-led-dot {
+            width: 10px;
+            height: 10px;
+            border-radius: 50%;
+            background: var(--safe-green);
+            box-shadow: 0 0 8px var(--safe-green);
+            transition: 0.3s;
+        }
+
+        .crt-tv-cabinet.alert-mode .tv-led-dot {
+            background: var(--danger-red);
+            box-shadow: 0 0 10px var(--danger-red);
+            animation: blinkRec 0.5s infinite;
+        }
+
+        .tv-led-text {
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 0.62rem;
+            color: #FFF;
+            font-weight: 700;
+        }
+
+        /* Kisi-kisi Speaker TV Tabung */
+        .speaker-grille {
+            width: 100%;
+            display: flex;
+            flex-direction: column;
+            gap: 5px;
+            padding: 4px 6px;
+        }
+
+        .speaker-slot {
+            height: 4px;
+            background: var(--black-ink);
+            border-radius: 3px;
+            opacity: 0.78;
+        }
+
+        /* Kaki Penyangga TV Tabung */
+        .tv-legs {
+            display: flex;
+            justify-content: space-between;
+            padding: 0 55px;
+            margin-top: -2px;
+        }
+
+        .tv-leg {
+            width: 26px;
+            height: 18px;
+            background: var(--tv-bezel);
+            border: 3.5px solid var(--black-ink);
+            border-top: none;
+            border-radius: 0 0 8px 8px;
+        }
+
+        .tv-leg.left { transform: skewX(-12deg); }
+        .tv-leg.right { transform: skewX(12deg); }
+
+        /* Tombol Pilih Skenario Video di Bawah TV */
+        .scenario-controls {
+            margin-top: 22px;
+            background: #FFFFFF;
+            border: 3px solid var(--black-ink);
+            box-shadow: 7px 7px 0 var(--black-ink);
+            padding: 18px 20px;
+            border-radius: 10px;
+        }
+
+        .scenario-label {
+            font-family: 'Caveat', cursive;
+            font-size: 1.7rem;
+            font-weight: 700;
+            color: var(--purple-ink);
+            margin-bottom: 10px;
+            display: block;
+        }
+
+        .scenario-buttons {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 12px;
+        }
+
+        .cam-btn {
+            background: #FFFFFF;
+            border: 2.5px solid var(--black-ink);
+            box-shadow: 4px 4px 0 var(--black-ink);
+            padding: 11px 10px;
+            cursor: pointer;
+            text-align: left;
+            font-family: 'Fredoka', sans-serif;
+            transition: 0.18s;
+            border-radius: 8px;
+        }
+
+        .cam-btn:hover {
+            transform: translateY(-3px);
+            background: #FFFDF2;
+        }
+
+        .cam-btn .cam-tag {
+            display: inline-block;
+            font-size: 0.72rem;
+            font-weight: 700;
+            padding: 2px 7px;
+            border: 1.5px solid var(--black-ink);
+            border-radius: 4px;
+            margin-bottom: 5px;
+        }
+
+        .cam-btn.normal .cam-tag { background: #D4EFDF; color: #145A32; }
+        .cam-btn.fall .cam-tag { background: #FADBD8; color: #78281F; }
+
+        .cam-btn strong {
+            display: block;
+            font-size: 0.95rem;
+            color: var(--black-ink);
+        }
+
+        .cam-btn.active {
+            background: var(--yellow-note);
+            box-shadow: 5px 5px 0 var(--purple-ink);
+            transform: translate(-2px, -2px);
+        }
+
+        /* Panel Kanan: Status AI & Log Sistem */
+        .telemetry-panel {
+            display: flex;
+            flex-direction: column;
+            gap: 24px;
+            padding-top: 52px; /* Sejajar dengan bodi TV */
+        }
+
+        .status-box {
+            background: #FFFFFF;
+            border: 3px solid var(--black-ink);
+            box-shadow: 7px 7px 0 var(--black-ink);
+            padding: 22px;
+            transform: rotate(0.6deg);
+        }
+
+        .status-box h3 {
+            font-family: 'Caveat', cursive;
+            font-size: 2rem;
+            color: var(--purple-ink);
+            margin-bottom: 12px;
+        }
+
+        .status-pill {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            padding: 14px 16px;
+            border: 2.5px solid var(--black-ink);
+            border-radius: 10px;
+            font-family: 'Fredoka', sans-serif;
+            font-weight: 700;
+            font-size: 1.05rem;
+            margin-bottom: 14px;
+            transition: 0.3s;
+        }
+
+        .status-pill.safe {
+            background: #D5F5E3;
+            color: #145A32;
+        }
+
+        .status-pill.danger {
+            background: #FADBD8;
+            color: #922B21;
+        }
+
+        .metrics-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 12px;
+        }
+
+        .metric-item {
+            background: var(--paper-bg);
+            border: 2px solid var(--black-ink);
+            padding: 10px 12px;
+            border-radius: 8px;
+        }
+
+        .metric-item span {
+            display: block;
+            font-size: 0.9rem;
+            color: #555;
+        }
+
+        .metric-item strong {
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 1rem;
+            color: var(--black-ink);
+        }
+
+        /* Kotak Event Log Terminal */
+        .log-box {
+            background: #1E1E24;
+            color: #E4E4E7;
+            border: 3px solid var(--black-ink);
+            box-shadow: 7px 7px 0 var(--purple-ink);
+            padding: 18px;
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 0.82rem;
+            transform: rotate(-0.5deg);
+        }
+
+        .log-header {
+            display: flex;
+            justify-content: space-between;
+            border-bottom: 1px dashed #555;
+            padding-bottom: 8px;
+            margin-bottom: 10px;
+            color: var(--yellow-note);
+            font-weight: 700;
+        }
+
+        .log-list {
+            max-height: 205px;
+            overflow-y: auto;
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+        }
+
+        .log-entry {
+            line-height: 1.4;
+            padding: 5px 8px;
+            border-radius: 4px;
+            background: rgba(255,255,255,0.05);
+        }
+
+        .log-entry.warn {
+            background: rgba(231, 76, 60, 0.25);
+            border-left: 3px solid #E74C3C;
+            color: #FFD6D6;
+        }
+
+        .log-entry.ok {
+            border-left: 3px solid #2ECC71;
+        }
+
+        @media (max-width: 960px) {
+            .cctv-workspace { grid-template-columns: 1fr; }
+            .telemetry-panel { padding-top: 0; }
+            .crt-tv-inner { grid-template-columns: 1fr; }
+            .crt-side-deck {
+                flex-direction: row;
+                justify-content: space-around;
+                padding: 10px 14px;
+            }
+            .speaker-grille { display: none; }
+            .scenario-buttons { grid-template-columns: 1fr; }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="top-bar">
+        <a href="index.html#work" class="btn-back">← Kembali ke Portofolio</a>
+        <div class="project-badge">Computer Vision • Fall Detection System</div>
+    </div>
+
+    <div class="page-header">
+        <h1>SMART CCTV FALL DETECTION</h1>
+        <p>Simulasi pemantauan kamera pintar berbasis Computer Vision di monitor retro untuk membedakan aktivitas berjalan normal dan mendeteksi insiden terjatuh.</p>
+    </div>
+
+    <main class="cctv-workspace">
+        <!-- Kiri: Bodi TV Tabung Retro + Kontrol Saluran -->
+        <div>
+            <div class="retro-tv-stage">
+                <!-- Antena Telinga Kelinci -->
+                <div class="tv-antennas">
+                    <div class="antenna-rod left"></div>
+                    <div class="antenna-rod right"></div>
+                    <div class="antenna-base"></div>
+                </div>
+
+                <!-- Bodi Utama TV Tabung -->
+                <div class="crt-tv-cabinet" id="monitorCard">
+                    <div class="tv-tape-corner"></div>
+
+                    <div class="crt-tv-inner">
+                        <!-- Layar Tabung Kaca -->
+                        <div class="crt-bezel">
+                            <div class="video-screen-wrapper">
+                                <video id="cctvVideo" autoplay loop muted playsinline controls>
+                                    <source id="videoSource" src="wal1.0.mp4" type="video/mp4">
+                                    Browser Anda tidak mendukung pemutaran video HTML5.
+                                </video>
+
+                                <!-- Efek Kilau Kaca Cembung & Scanlines -->
+                                <div class="crt-glass-fx"></div>
+
+                                <!-- Efek Semut TV saat Ganti Saluran -->
+                                <div class="tv-static-flash" id="tvStaticFlash"></div>
+
+                                <!-- HUD Overlay CCTV di Tepi Layar -->
+                                <div class="hud-overlay">
+                                    <div class="hud-top">
+                                        <div class="rec-indicator">
+                                            <span class="rec-dot"></span>
+                                            <span id="hudCamName">CH-01 • CAM CORRIDOR</span>
+                                        </div>
+                                        <span id="hudClock">00:00:00</span>
+                                    </div>
+
+                                    <div class="hud-bottom">
+                                        <span>AI-VISION CRT MONITOR</span>
+                                        <span id="hudConfidence">CONF: 96.4%</span>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Panel Kenop Putar & Speaker TV -->
+                        <div class="crt-side-deck">
+                            <div class="tv-brand-tag">GALIL-TV</div>
+
+                            <div class="dial-group">
+                                <div class="rotary-knob" id="channelKnob" title="Klik untuk putar saluran CCTV"></div>
+                                <span class="dial-label" id="knobChannelLabel">CH-01</span>
+                            </div>
+
+                            <div class="tv-led-box">
+                                <span class="tv-led-dot"></span>
+                                <span class="tv-led-text" id="tvLedText">SAFE</span>
+                            </div>
+
+                            <div class="speaker-grille">
+                                <div class="speaker-slot"></div>
+                                <div class="speaker-slot"></div>
+                                <div class="speaker-slot"></div>
+                                <div class="speaker-slot"></div>
+                                <div class="speaker-slot"></div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Kaki TV Tabung -->
+                <div class="tv-legs">
+                    <div class="tv-leg left"></div>
+                    <div class="tv-leg right"></div>
+                </div>
+            </div>
+
+            <!-- Kontrol 3 Saluran Rekaman -->
+            <div class="scenario-controls">
+                <span class="scenario-label">Ganti Saluran Rekaman CCTV (atau klik kenop TV):</span>
+                <div class="scenario-buttons">
+                    <button class="cam-btn normal active" data-index="0">
+                        <span class="cam-tag">CH-01 • NORMAL</span>
+                        <strong>1. Normal Walking</strong>
+                    </button>
+
+                    <button class="cam-btn fall" data-index="1">
+                        <span class="cam-tag">CH-02 • FALL #1</span>
+                        <strong>2. Fall Incident A</strong>
+                    </button>
+
+                    <button class="cam-btn fall" data-index="2">
+                        <span class="cam-tag">CH-03 • FALL #2</span>
+                        <strong>3. Fall Incident B</strong>
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Kanan: Panel Analisis & Log Sistem -->
+        <div class="telemetry-panel">
+            <div class="status-box">
+                <h3>Real-Time AI Status 📡</h3>
+
+                <div class="status-pill safe" id="statusPill">
+                    <span id="statusIcon">✅</span>
+                    <span id="statusText">NORMAL — Subject Walking</span>
+                </div>
+
+                <p id="scenarioDesc" style="font-size: 1.15rem; line-height: 1.45; margin-bottom: 15px;">
+                    Subjek terdeteksi berjalan dengan postur vertikal stabil. Tidak ada anomali gerakan jatuh.
+                </p>
+
+                <div class="metrics-grid">
+                    <div class="metric-item">
+                        <span>Posture State</span>
+                        <strong id="metricPosture">UPRIGHT / WALKING</strong>
+                    </div>
+                    <div class="metric-item">
+                        <span>Model Confidence</span>
+                        <strong id="metricConf">96.4%</strong>
+                    </div>
+                </div>
+            </div>
+
+            <div class="log-box">
+                <div class="log-header">
+                    <span>> AI_DETECTION_LOG</span>
+                    <span>CRT FEED</span>
+                </div>
+                <div class="log-list" id="logList"></div>
+            </div>
+        </div>
+    </main>
+
+    <script>
+        // --- KONFIGURASI 3 VIDEO DEMO ---
+        const cctvScenarios = [
+            {
+                chCode: "CH-01",
+                knobDeg: -35,
+                camName: "CH-01 • CORRIDOR A",
+                videoFile: "wal1.0.mp4",
+                isFall: false,
+                statusText: "NORMAL — Subject Walking",
+                posture: "UPRIGHT / WALKING",
+                confidence: "96.4%",
+                desc: "Subjek terdeteksi berjalan dengan rasio bounding box vertikal normal. Sistem berada dalam mode pemantauan aman."
+            },
+            {
+                chCode: "CH-02",
+                knobDeg: 25,
+                camName: "CH-02 • LOBBY AREA",
+                videoFile: "fall2.0.mp4",
+                isFall: true,
+                statusText: "ALERT — Fall Detected (Case #1)",
+                posture: "HORIZONTAL / FALLEN",
+                confidence: "94.8%",
+                desc: "Perubahan sudut tubuh drastis ke posisi horizontal terdeteksi! Sistem memicu peringatan darurat otomatis."
+            },
+            {
+                chCode: "CH-03",
+                knobDeg: 85,
+                camName: "CH-03 • HALLWAY B",
+                videoFile: "fall 2.mp4",
+                isFall: true,
+                statusText: "ALERT — Fall Detected (Case #2)",
+                posture: "HORIZONTAL / FALLEN",
+                confidence: "95.2%",
+                desc: "Subjek kehilangan keseimbangan dan terjatuh di lantai. Notifikasi insiden dikirim ke dashboard pengawas."
+            }
+        ];
+
+        const videoEl = document.getElementById('cctvVideo');
+        const videoSource = document.getElementById('videoSource');
+        const monitorCard = document.getElementById('monitorCard');
+        const tvStaticFlash = document.getElementById('tvStaticFlash');
+        const channelKnob = document.getElementById('channelKnob');
+        const knobChannelLabel = document.getElementById('knobChannelLabel');
+        const tvLedText = document.getElementById('tvLedText');
+
+        const hudCamName = document.getElementById('hudCamName');
+        const hudConfidence = document.getElementById('hudConfidence');
+        const statusPill = document.getElementById('statusPill');
+        const statusIcon = document.getElementById('statusIcon');
+        const statusText = document.getElementById('statusText');
+        const scenarioDesc = document.getElementById('scenarioDesc');
+        const metricPosture = document.getElementById('metricPosture');
+        const metricConf = document.getElementById('metricConf');
+        const logList = document.getElementById('logList');
+        const camButtons = document.querySelectorAll('.cam-btn');
+
+        let currentChannelIndex = 0;
+
+        function addLog(message, isWarning = false) {
+            const now = new Date().toLocaleTimeString('id-ID', { hour12: false });
+            const entry = document.createElement('div');
+            entry.className = `log-entry ${isWarning ? 'warn' : 'ok'}`;
+            entry.textContent = `[${now}] ${message}`;
+            logList.prepend(entry);
+
+            if (logList.children.length > 8) {
+                logList.removeChild(logList.lastChild);
+            }
+        }
+
+        function triggerStaticEffect() {
+            tvStaticFlash.classList.add('active');
+            setTimeout(() => {
+                tvStaticFlash.classList.remove('active');
+            }, 220);
+        }
+
+        function switchScenario(index) {
+            currentChannelIndex = index;
+            const data = cctvScenarios[index];
+
+            // Efek semut TV singkat saat ganti channel
+            triggerStaticEffect();
+
+            // Putar kenop TV tabung
+            channelKnob.style.transform = `rotate(${data.knobDeg}deg)`;
+            knobChannelLabel.textContent = data.chCode;
+
+            // Update tombol aktif
+            camButtons.forEach((btn, idx) => {
+                btn.classList.toggle('active', idx === index);
+            });
+
+            // Ganti sumber video & putar ulang
+            videoSource.src = data.videoFile;
+            videoEl.load();
+            videoEl.play().catch(() => {});
+
+            // Update HUD & Status
+            hudCamName.textContent = data.camName;
+            hudConfidence.textContent = `CONF: ${data.confidence}`;
+            statusText.textContent = data.statusText;
+            scenarioDesc.textContent = data.desc;
+            metricPosture.textContent = data.posture;
+            metricConf.textContent = data.confidence;
+
+            if (data.isFall) {
+                monitorCard.classList.add('alert-mode');
+                statusPill.className = 'status-pill danger';
+                statusIcon.textContent = '🚨';
+                tvLedText.textContent = 'ALERT';
+                addLog(`${data.camName}: FALL DETECTED (${data.confidence})`, true);
+            } else {
+                monitorCard.classList.remove('alert-mode');
+                statusPill.className = 'status-pill safe';
+                statusIcon.textContent = '✅';
+                tvLedText.textContent = 'SAFE';
+                addLog(`${data.camName}: Normal walking activity verified`, false);
+            }
+        }
+
+        camButtons.forEach((btn) => {
+            btn.addEventListener('click', () => {
+                const idx = parseInt(btn.getAttribute('data-index'), 10);
+                switchScenario(idx);
+            });
+        });
+
+        // Klik kenop putar di TV untuk berpindah ke saluran berikutnya
+        channelKnob.addEventListener('click', () => {
+            const nextIndex = (currentChannelIndex + 1) % cctvScenarios.length;
+            switchScenario(nextIndex);
+        });
+
+        // Set posisi awal kenop
+        channelKnob.style.transform = `rotate(${cctvScenarios[0].knobDeg}deg)`;
+
+        // Jam real-time pada HUD CCTV
+        function updateHudClock() {
+            const now = new Date();
+            document.getElementById('hudClock').textContent = now.toLocaleTimeString('id-ID', { hour12: false });
+        }
+        setInterval(updateHudClock, 1000);
+        updateHudClock();
+
+        // Inisialisasi log awal
+        addLog("CRT Monitor initialized. 3 CCTV channels ready.", false);
+        addLog("CH-01: Normal walking activity verified", false);
+    </script>
+</body>
+</html>
